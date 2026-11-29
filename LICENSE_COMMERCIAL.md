@@ -1,6 +1,6 @@
 # Naught Audio Player — Commercial Licensing
 
-© 2025–2026 Timothy Hart Branton JR aka NobleSingleton @OuterWebster / Naught Audio. All rights reserved.
+© 2025–2026 Timothy Hart Branton JR aka NobleSingleton @NaughtAudio / Naught Audio. All rights reserved.
 
 **Website:** https://naughtaudio.com
 
@@ -32,5 +32,5 @@ All rights not expressly granted in `EULA.md` or a signed commercial agreement a
 ---
 
 **Naught Audio Player — Purity Eternal**  
-Built by Timothy Hart Branton JR aka NobleSingleton @OuterWebster  
+Built by Timothy Hart Branton JR aka NobleSingleton @NaughtAudio  
 Contact: considerthecoin@protonmail.com
