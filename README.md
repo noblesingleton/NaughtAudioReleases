@@ -72,7 +72,7 @@
 
 ---
 
-# CURRENT RELEASE — Naught Audio Player (v3.10.JB + 128-tap hidden SRC)
+# CURRENT RELEASE — Naught Audio Player (v3.10.JC + 128-tap hidden SRC)
 
 **Product name:** Naught Audio Player (formerly VOID Player / VoidPlayer_Clean)  
 **Website:** https://naughtaudio.com  
@@ -80,7 +80,7 @@
 
 Newest documentation first. Older release notes and historical lore follow below (newest → oldest). **Stop at the Historical documentation archive banner if you want what the binary actually does.**
 
-**Tag:** `v3.10.JB` (playlist keys and silent folder and Play edges, on the JA poles) + **Naught Audio rebrand**  
+**Tag:** `v3.10.JC` (CPU Affinity Off, on the JB playlist keys and the JA poles) + **Naught Audio rebrand**  
 **Product:** **Naught Audio Player** (formerly VOID Player / VoidPlayer_Clean; JUCE 7, Windows primary)  
 **Website:** https://naughtaudio.com  
 **License:** Free personal use = **`EULA.md`**; commercial = **`LICENSE_COMMERCIAL.md`** / considerthecoin@protonmail.com  
@@ -124,6 +124,7 @@ Newest documentation first. Older release notes and historical lore follow below
 **JA pole honesty:** Lightning (3400 Hz), lead body / presence / air (280 / 2800 / 7500 Hz), and metallic tame (6000 Hz) use a true one-pole `exp(−2πf/sr)`. The old linear coefficient was clamped, so those filters sat near 1.7–2.7 kHz. Mix amounts stay: lightning boost 0.023, metallic cut 0.13, lead-air gain 0.006. The output is TPDF-dithered to the device word (24-bit when the device reports float or 32). A monitor line under Pro Crossfade, centered between the skin combo and Delete, shows peak hold, short-term LUFS, and correlation. The billboard above Master Volume is two lines. It does not change the samples except for that last dither. High and Air tape lanes stay off. Void-zero stays a 0.028 sub blend. Kernel 0.14 and Gardner 0.18 stay.
 
 **JB playlist keys and quiet edges:** Up and Down only move the highlight. Enter and Space play that row, and the same key again stops it. Left and Right change song only while the playlist has focus, so a slider keeps its arrow keys. A burst of those keys keeps one load and the latest request. Switching folders, and Play from the start, output hard silence instead of a frozen tail sample. A live song change still holds one sample for the join. Metallic tame stays 0.13. The JA poles and the monitor line stay. The startup title is two lines. Pro Crossfade and that meter share a center between the skin combo and Delete, with a matching gap above and below the slider.  
+**JC CPU Affinity Off:** The CPU Affinity combo adds **Off** (id 6), after Intel P-cores. **Auto** (id 1) stays the ship default. Off unpins only the audio callback: that thread may run on any process core, and its ideal processor is cleared. Exclusive no longer forces that thread onto cores 2–5. The decoder and the window stay split. On an 8-core Exclusive machine that is still decoder cores 6–7 and window cores 0–1. In Shared mode, Off splits those threads around the Auto mask. Pro Audio / MMCSS stay. Loading Naught Signature Sound or Concert puts the combo back on Auto. Off is stored inside a saved preset (`cpuAffinity`). It is not a separate boot setting, and Dry does not lock it. Metallic tame stays 0.13. The JA poles, the JB keys, and Concert DSP stay. Concert boot log `v3.10.JC`.
 
 ---
 
@@ -157,6 +158,7 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | **Sliders skipped about 0.2 and ignored the arrow keys** | **Fixed (IZ)** | Click the slider, then arrows move one step. The mouse drag does too. Dry/Wet 0.01, Reverb and Wet Output 0.1 dB, crossfade 0.1 s. |
 | **Lightning, lead air, and metallic sat at the wrong frequency** | **Fixed (JA)** | Those one-poles use `exp(−2πf/sr)` at 3400 / 7500 / 6000 Hz. Mix amounts stay. Final dither is TPDF. A monitor line shows peak, LUFS, and correlation. |
 | **Quiet scrap when switching folders or pressing Play** | **Fixed (JB)** | Folder load and Play from the start hard-zero. A live song change still holds one sample for the join. Enter and Space play or stop the highlighted row. Left and Right change song while the playlist has focus. Up and Down only move the highlight. |
+| **No way to let Windows place the audio thread** | **Added (JC)** | CPU Affinity **Off** unpins only the audio callback (full process mask, ideal processor cleared). Exclusive no longer forces that thread onto cores 2–5. The decoder and the window stay split. **Auto** stays the default. Signature / Concert load selects Auto again. |
 
 ### Exclusive mode — what users should know
 
@@ -176,7 +178,7 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | `_restore_points/pre_freeze_harden_v310HT_20261114_190902` | **Before** HU click-next Exclusive hang harden |
 | `_restore_points/pre_pole_fidelity_v310IZ_20261115_143914` | **Before** JA pole honesty, dither, and the monitor line |
 | `_restore_points/pre_playlist_keys_v310JA_20261115_152922` | **Before** JB playlist keys and the quiet folder / Play edges |
-| Current tree | **JB** = playlist Enter/Space play or stop, Left/Right change song, folder and Play-from-start hard-zero. JA poles, dither, and the monitor line stay. Metallic tame stays 0.13. |
+| Current tree | **JC** = CPU Affinity Off unpins the audio callback only. Decoder and window stay split. Auto stays the default. Signature / Concert still selects Auto. JB playlist keys and the quiet edges stay. Metallic tame stays 0.13. |
 
 ### This session — Plans A–C (HO → HR + Plan C) then HS/HT (playlist + tips) then HU/HV/HW (click-next hang + join)
 
@@ -221,6 +223,7 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | **IZ** | Mix, warmth, crossfade, limiter, and tape-lane sliders take keyboard focus. Arrow keys and the mouse move one interval. Seek bar stays click-to-jump. Concert boot log `v3.10.IZ`. |
 | **JA** | Lightning 3400 Hz, lead air 7500 Hz, and metallic 6000 Hz use `exp(−2πf/sr)`. Amounts stay. TPDF dither on the final word. Monitor line shows peak, LUFS, and correlation. Concert boot log `v3.10.JA`. |
 | **JB** | Enter and Space play or stop the highlighted playlist row. Left and Right change song while the playlist has focus. Up and Down only move the highlight. Folder switch and Play from the start hard-zero. Metallic tame stays 0.13. Concert boot log `v3.10.JB`. |
+| **JC** | CPU Affinity combo **Off** (id 6). The audio callback uses the full process mask and clears its ideal processor. Exclusive does not force that thread onto cores 2–5. Decoder and window stay split around Exclusive cores 2–5 (8-core: decoder 6–7, window 0–1) or around the Shared Auto mask. Pro Audio / MMCSS stay. Auto (id 1) stays the default. Signature / Concert preset load still selects Auto. Off is stored in a saved preset, not as its own boot setting. Dry does not lock affinity. Concert DSP unchanged. Concert boot log `v3.10.JC`. |
 | **Plan C** | Hidden SRC emit uses **256-phase Kaiser tables** (lerp) instead of per-sample `sinc`. **128 taps / β=11** / cutoff 0.88 (was 80 / β=9). EOF pad actually sees end-of-file. Offline proof: `tests/void_polyphase_src_test.exe`. Native match and exact 2:1 halfband unchanged. |
 | **Gardner IR tail** | `kUseGardnerIrTail = true`. Kernel nose (32 RT / 128 store). Loaded IR: uniformly partitioned conv (time-domain first partition zeroed; FFT overlap-save tail, cap 196608 taps). **Exclusive 44.1/48k and Shared** run the tail (44.1 Exclusive soak: 768 parts, `lastCbMs` 3–8). **Exclusive ≥88.2 kHz** keeps the 8-line FDN (96k Exclusive + 768 parts measured `lastCbMs` 28 &gt; ~21 ms quantum). Numeric: `tests/void_gardner_test.exe`. Restore: `_restore_points/pre_gardner_ir_20260817_150000`. |
 | **Arithmetic suite** | `tests/void_arithmetic_test.exe` **ALL PASS** — Q30 convert/mul/sat/softclip, halfband 2:1, Dry pre-clamp skip, VoidKernel impulse/determinism. |
@@ -330,7 +333,7 @@ With **Naught Kernel** on and an IR loaded, **Dry / Wet**, **Reverb Gain**, and 
 | **Exclusive** | When ON, Windows gives Naught more direct control of your speakers/DAC (**bit-perfect / low-latency**). When OFF (**Shared**), Windows mixes Naught with other apps. Before the device opens, a checked box is the request. Once a device is open, the box matches that client. If Exclusive was requested and the open fails, the box unchecks. Hover the label for the same tip. | **ON** for focused listening. **OFF** if you need YouTube/Discord/system sounds at the same time. Toggle either way: short mute, then auto-resume if that mode actually opened. |
 | **Buffer Size** | How much audio is prepared per slice. Shared offers **512 / 1024 / 2048**. Exclusive can also show **128 / 256**. Startup will not open below **512**. **Larger = more stable, more delay.** | Ship default **2048** is safest. Only lower if you need lower latency and the PC stays clean. |
 | **Upsampling** | Extra internal processing stages for the “warmth/soft-clip” path (Off, x2, x4, x8, x16). Higher = more CPU. | Ship default **x2**. Use **Off** on weak laptops. Don’t jump to x16 unless the machine is strong and sound stays clean. |
-| **CPU Affinity** | Which CPU cores the player prefers (Auto, cores 2–7, Ryzen/Intel specialty options). | Leave **Auto**. Change only if a support note tells you to. |
+| **CPU Affinity** | Which CPU cores the player prefers. **Auto** (default), cores 2–7, Ryzen/Intel specialty options, or **Off**. Off lets Windows place the audio thread. The decoder and the window stay on separate cores. Pro Audio priority stays. | Leave **Auto**. **Off** is optional. Loading Signature / Concert returns the combo to Auto. |
 | **Purity Mode** | Asks Windows to treat the audio thread as higher priority (extreme). The checkbox and the priority flag stay together. Concert checks the box and sets the flag. Hover for the tip. | Optional. ON for critical listening sessions; OFF is fine for normal use. |
 
 ---
@@ -582,7 +585,8 @@ This section is the technical inventory (compile-time flags, defaults, audio gra
 | `kVoidKernelDefaultOn` | **true** | VoidKernel early-FIR ON by default |
 | `kSignatureUpsampleFactor` | **2** (UI x2) | Softclip oversample stages from UI factor |
 | `kSignatureDefaultBuffer` | **2048** | Concert / DAC soak default |
-| `kSignatureCpuAffinityId` | **1** (Auto) | Smart affinity detection |
+| `kSignatureCpuAffinityId` | **1** (Auto) | Smart affinity detection. Ship default. |
+| `kCpuAffinityOffId` | **6** (Off) | Unpin the audio callback only. Decoder and window stay split. Not the Concert default. |
 | `kLiveOversampleMaxStages` | **4** | UI max live OS = x16 (2^4) |
 | `kEnableLiveOversample` | **true** | Polyphase softclip OS enabled |
 | `kProCrossfadeDefaultSec` | **0.3 s** | Natural handoff length (UI 0.2–8 s) |
@@ -815,7 +819,7 @@ Present in ship tree and wired for signature behavior (not all are “audio math
 | Full Fixed-Point | Integer identity path |
 | Buffer size combo | Shared 512 / 1024 / 2048; Exclusive also 128 / 256. Startup will not open below 512. |
 | Upsample combo | Off, x2, x4, x8, x16 |
-| CPU Affinity | Auto, Cores 2–7, Ryzen Single-CCD, TR Node 0, Intel P-cores |
+| CPU Affinity | Auto (default), Cores 2–7, Ryzen Single-CCD, TR Node 0, Intel P-cores, Off |
 | Kernel toggle | VoidKernel on/off |
 | Console / Horn / Limiter / Multiband tape / Bypass reverb / Purity | Feature toggles |
 | Limiter thr / ceiling / release | Dynamics |
@@ -829,7 +833,7 @@ Present in ship tree and wired for signature behavior (not all are “audio math
 
 | Thread / role | Behavior |
 |---------------|----------|
-| **Audio callback** | MMCSS “Pro Audio” + TIME_CRITICAL when exclusive/purity; affinity **2–5** exclusive |
+| **Audio callback** | MMCSS “Pro Audio” + TIME_CRITICAL when exclusive/purity; affinity **2–5** in Exclusive unless CPU Affinity is **Off** (then the callback is not pinned). Off does not unpin the decoder or the window. |
 | **TimeSlice readahead** | Priority highest; affinity **0,1,6,7**; VoidBuffering fill |
 | **Decoder pump** (legacy ring) | Low impact when pro-xfade (no permanent elevated ring); health logs |
 | **Heavy reverb / IR / async** | Background where still used; not dual-decode with VoidBuffering source |
@@ -1002,6 +1006,7 @@ This is the **“if in doubt, use this”** profile for modern 6–12 thread des
 - **Cores 2–7** — same high-perf idea, manual.  
 - **Ryzen Single-CCD (2–3)** — tighter pin; fine on small CPUs, less headroom than 2–7 on big Zen.  
 - **Threadripper Node 0 / Intel P-cores** — use on the matching topology only.
+- **Off** — the audio callback is not pinned (any process core; ideal processor cleared). The decoder and the window stay split. Exclusive does not force the audio thread onto cores 2–5. Not the ship default. Signature / Concert load returns the combo to Auto.
 
 ### Sample rate
 - **48k exclusive** — easiest RT.  
@@ -1136,7 +1141,7 @@ Confirm at startup (log):
 
 # Prior stable release notes
 
-The notes in this section describe **v3.10.CC** (July 2026). Buffer lists, the upsample default, and the 0.2 s crossfade below are CC. They are not the v3.10.JB contract. Current behavior is the **CURRENT RELEASE** chapter at the top.
+The notes in this section describe **v3.10.CC** (July 2026). Buffer lists, the upsample default, and the 0.2 s crossfade below are CC. They are not the v3.10.JC contract. Current behavior is the **CURRENT RELEASE** chapter at the top.
 
 # STABLE RELEASE — VOID PLAYER v3.10.CC (July 12, 2026)
 
@@ -1271,7 +1276,7 @@ Confirm at startup:
 
 # Historical documentation archive
 
-**Everything below this line is historical.** It is not the current product contract. Ship behavior is the **CURRENT RELEASE** chapter at the top (v3.10.JB). Claims below about 256× / Q63 / 8 GB arenas / live bit-perfect LEDs are lore, not `NaughtAudioPlayer.exe`.
+**Everything below this line is historical.** It is not the current product contract. Ship behavior is the **CURRENT RELEASE** chapter at the top (v3.10.JC). Claims below about 256× / Q63 / 8 GB arenas / live bit-perfect LEDs are lore, not `NaughtAudioPlayer.exe`.
 
 Greetz, phase lore, April 2026 feature sheets, rituals, papers, and older engineering notes. Preserved in full; not deleted. Within this archive, material continues from newer lore toward older notes (v3.7.26 log status placed before LEGAL).
 
