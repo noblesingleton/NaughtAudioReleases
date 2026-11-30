@@ -72,7 +72,7 @@
 
 ---
 
-# CURRENT RELEASE — Naught Audio Player (v3.10.JC + 128-tap hidden SRC)
+# CURRENT RELEASE — Naught Audio Player (v3.10.JD + 128-tap hidden SRC)
 
 **Product name:** Naught Audio Player (formerly VOID Player / VoidPlayer_Clean)  
 **Website:** https://naughtaudio.com  
@@ -80,7 +80,7 @@
 
 Newest documentation first. Older release notes and historical lore follow below (newest → oldest). **Stop at the Historical documentation archive banner if you want what the binary actually does.**
 
-**Tag:** `v3.10.JC` (CPU Affinity Off, on the JB playlist keys and the JA poles) + **Naught Audio rebrand**  
+**Tag:** `v3.10.JD` (uniform window scale, on the JC affinity Off and the JB playlist keys) + **Naught Audio rebrand**  
 **Product:** **Naught Audio Player** (formerly VOID Player / VoidPlayer_Clean; JUCE 7, Windows primary)  
 **Website:** https://naughtaudio.com  
 **License:** Free personal use = **`EULA.md`**; commercial = **`LICENSE_COMMERCIAL.md`** / considerthecoin@protonmail.com  
@@ -124,7 +124,8 @@ Newest documentation first. Older release notes and historical lore follow below
 **JA pole honesty:** Lightning (3400 Hz), lead body / presence / air (280 / 2800 / 7500 Hz), and metallic tame (6000 Hz) use a true one-pole `exp(−2πf/sr)`. The old linear coefficient was clamped, so those filters sat near 1.7–2.7 kHz. Mix amounts stay: lightning boost 0.023, metallic cut 0.13, lead-air gain 0.006. The output is TPDF-dithered to the device word (24-bit when the device reports float or 32). A monitor line under Pro Crossfade, centered between the skin combo and Delete, shows peak hold, short-term LUFS, and correlation. The billboard above Master Volume is two lines. It does not change the samples except for that last dither. High and Air tape lanes stay off. Void-zero stays a 0.028 sub blend. Kernel 0.14 and Gardner 0.18 stay.
 
 **JB playlist keys and quiet edges:** Up and Down only move the highlight. Enter and Space play that row, and the same key again stops it. Left and Right change song only while the playlist has focus, so a slider keeps its arrow keys. A burst of those keys keeps one load and the latest request. Switching folders, and Play from the start, output hard silence instead of a frozen tail sample. A live song change still holds one sample for the join. Metallic tame stays 0.13. The JA poles and the monitor line stay. The startup title is two lines. Pro Crossfade and that meter share a center between the skin combo and Delete, with a matching gap above and below the slider.  
-**JC CPU Affinity Off:** The CPU Affinity combo adds **Off** (id 6), after Intel P-cores. **Auto** (id 1) stays the ship default. Off unpins only the audio callback: that thread may run on any process core, and its ideal processor is cleared. Exclusive no longer forces that thread onto cores 2–5. The decoder and the window stay split. On an 8-core Exclusive machine that is still decoder cores 6–7 and window cores 0–1. In Shared mode, Off splits those threads around the Auto mask. Pro Audio / MMCSS stay. Loading Naught Signature Sound or Concert puts the combo back on Auto. Off is stored inside a saved preset (`cpuAffinity`). It is not a separate boot setting, and Dry does not lock it. Metallic tame stays 0.13. The JA poles, the JB keys, and Concert DSP stay. Concert boot log `v3.10.JC`.
+**JC CPU Affinity Off:** The CPU Affinity combo adds **Off** (id 6), after Intel P-cores. **Auto** (id 1) stays the ship default. Off unpins only the audio callback: that thread may run on any process core, and its ideal processor is cleared. Exclusive no longer forces that thread onto cores 2–5. The decoder and the window stay split. On an 8-core Exclusive machine that is still decoder cores 6–7 and window cores 0–1. In Shared mode, Off splits those threads around the Auto mask. Pro Audio / MMCSS stay. Loading Naught Signature Sound or Concert puts the combo back on Auto. Off is stored inside a saved preset (`cpuAffinity`). It is not a separate boot setting, and Dry does not lock it. Metallic tame stays 0.13. The JA poles, the JB keys, and Concert DSP stay. Concert boot log `v3.10.JC`.  
+**JD uniform window scale:** The window opens at the largest 1152:900 picture that fits the monitor, caption included. Resize and maximize keep that aspect, including on a short screen. The controls stay in the same places on that picture. A size change does not run the layout again and does not resample the room on every step. One present follows when the size settles. Concert DSP and CPU Affinity are unchanged. Concert boot log `v3.10.JD`.
 
 ---
 
@@ -137,7 +138,7 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | **Exclusive OFF while playing → static / garbage** | **Fixed (HK / HO / HP)** | Mode switch **stops**, reopens, rebuilds transport. **HO/HP:** if you were playing, it **auto-resumes** after Shared or a **live** Exclusive client is up. Exclusive ON will not run a second native-rate reopen on that Play (that was the static path). Billboard says **will resume**, not press Play, when resume is armed. |
 | **Illegal characters on status billboard after Exclusive toggle** | **Fixed (HK / HS)** | Fancy punctuation (em-dash, curly quotes) still maps to ASCII. **HS:** real letters (CJK, accents) stay on the billboard; they are no longer stripped. |
 | **Exclusive resume still corrupted after stop-then-Play** | **Fixed (HK)** | After mode switch: full `attachTransportWithRatePolicy` rebuild; Play forces rebuild flag if needed; position saved to resume cleanly. |
-| **UI lag scaling to 2K / fullscreen** | **Fixed (HJ)** | Main window is **fixed size** (~1152×900), **not resizable**, **no maximize**. Matches design canvas for a crisp listening-room background. |
+| **UI lag scaling to 2K / fullscreen** | **Fixed (JD)** | The window scales the 1152×900 picture. Maximize fits the monitor without stretching. A resize does not reflow the controls or resample the room on every size step. HJ had locked the size to stop that lag. |
 | **Other apps lose sound while Exclusive is on** | **Expected** | WASAPI Exclusive takes the device. Documented below. |
 | **Other apps stay dead after quitting NAUGHT** | **Fixed (HJ)** | Quit path calls **`closeAudioDevice`** so exclusive is released before process exit. |
 | **Controls not explained for non-audiophiles** | **Documented (this section)** | Full plain-language guide to every button, slider, toggle, and combo below. |
@@ -159,6 +160,7 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | **Lightning, lead air, and metallic sat at the wrong frequency** | **Fixed (JA)** | Those one-poles use `exp(−2πf/sr)` at 3400 / 7500 / 6000 Hz. Mix amounts stay. Final dither is TPDF. A monitor line shows peak, LUFS, and correlation. |
 | **Quiet scrap when switching folders or pressing Play** | **Fixed (JB)** | Folder load and Play from the start hard-zero. A live song change still holds one sample for the join. Enter and Space play or stop the highlighted row. Left and Right change song while the playlist has focus. Up and Down only move the highlight. |
 | **No way to let Windows place the audio thread** | **Added (JC)** | CPU Affinity **Off** unpins only the audio callback (full process mask, ideal processor cleared). Exclusive no longer forces that thread onto cores 2–5. The decoder and the window stay split. **Auto** stays the default. Signature / Concert load selects Auto again. |
+| **Top and bottom controls fall off a short screen** | **Fixed (JD)** | The window opens fitted to the work area. Resize and maximize keep the 1152:900 picture, so the same controls stay on screen at a smaller or larger size. |
 
 ### Exclusive mode — what users should know
 
@@ -178,7 +180,8 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | `_restore_points/pre_freeze_harden_v310HT_20261114_190902` | **Before** HU click-next Exclusive hang harden |
 | `_restore_points/pre_pole_fidelity_v310IZ_20261115_143914` | **Before** JA pole honesty, dither, and the monitor line |
 | `_restore_points/pre_playlist_keys_v310JA_20261115_152922` | **Before** JB playlist keys and the quiet folder / Play edges |
-| Current tree | **JC** = CPU Affinity Off unpins the audio callback only. Decoder and window stay split. Auto stays the default. Signature / Concert still selects Auto. JB playlist keys and the quiet edges stay. Metallic tame stays 0.13. |
+| `_restore_points/pre_window_scale_v310JC_20261129_214926` | **Before** JD uniform window scale |
+| Current tree | **JD** = the window scales the 1152×900 picture. Resize and maximize keep that aspect. JC affinity Off stays. Metallic tame stays 0.13. |
 
 ### This session — Plans A–C (HO → HR + Plan C) then HS/HT (playlist + tips) then HU/HV/HW (click-next hang + join)
 
@@ -224,6 +227,7 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | **JA** | Lightning 3400 Hz, lead air 7500 Hz, and metallic 6000 Hz use `exp(−2πf/sr)`. Amounts stay. TPDF dither on the final word. Monitor line shows peak, LUFS, and correlation. Concert boot log `v3.10.JA`. |
 | **JB** | Enter and Space play or stop the highlighted playlist row. Left and Right change song while the playlist has focus. Up and Down only move the highlight. Folder switch and Play from the start hard-zero. Metallic tame stays 0.13. Concert boot log `v3.10.JB`. |
 | **JC** | CPU Affinity combo **Off** (id 6). The audio callback uses the full process mask and clears its ideal processor. Exclusive does not force that thread onto cores 2–5. Decoder and window stay split around Exclusive cores 2–5 (8-core: decoder 6–7, window 0–1) or around the Shared Auto mask. Pro Audio / MMCSS stay. Auto (id 1) stays the default. Signature / Concert preset load still selects Auto. Off is stored in a saved preset, not as its own boot setting. Dry does not lock affinity. Concert DSP unchanged. Concert boot log `v3.10.JC`. |
+| **JD** | The window opens fitted to the monitor and can be resized or maximized. The picture stays 1152:900, so a short screen and a 2K screen show the same layout. The design surface is not laid out again on each size message. Concert DSP unchanged. Concert boot log `v3.10.JD`. |
 | **Plan C** | Hidden SRC emit uses **256-phase Kaiser tables** (lerp) instead of per-sample `sinc`. **128 taps / β=11** / cutoff 0.88 (was 80 / β=9). EOF pad actually sees end-of-file. Offline proof: `tests/void_polyphase_src_test.exe`. Native match and exact 2:1 halfband unchanged. |
 | **Gardner IR tail** | `kUseGardnerIrTail = true`. Kernel nose (32 RT / 128 store). Loaded IR: uniformly partitioned conv (time-domain first partition zeroed; FFT overlap-save tail, cap 196608 taps). **Exclusive 44.1/48k and Shared** run the tail (44.1 Exclusive soak: 768 parts, `lastCbMs` 3–8). **Exclusive ≥88.2 kHz** keeps the 8-line FDN (96k Exclusive + 768 parts measured `lastCbMs` 28 &gt; ~21 ms quantum). Numeric: `tests/void_gardner_test.exe`. Restore: `_restore_points/pre_gardner_ir_20260817_150000`. |
 | **Arithmetic suite** | `tests/void_arithmetic_test.exe` **ALL PASS** — Q30 convert/mul/sat/softclip, halfband 2:1, Dry pre-clamp skip, VoidKernel impulse/determinism. |
@@ -1141,7 +1145,7 @@ Confirm at startup (log):
 
 # Prior stable release notes
 
-The notes in this section describe **v3.10.CC** (July 2026). Buffer lists, the upsample default, and the 0.2 s crossfade below are CC. They are not the v3.10.JC contract. Current behavior is the **CURRENT RELEASE** chapter at the top.
+The notes in this section describe **v3.10.CC** (July 2026). Buffer lists, the upsample default, and the 0.2 s crossfade below are CC. They are not the v3.10.JD contract. Current behavior is the **CURRENT RELEASE** chapter at the top.
 
 # STABLE RELEASE — VOID PLAYER v3.10.CC (July 12, 2026)
 
@@ -1276,7 +1280,7 @@ Confirm at startup:
 
 # Historical documentation archive
 
-**Everything below this line is historical.** It is not the current product contract. Ship behavior is the **CURRENT RELEASE** chapter at the top (v3.10.JC). Claims below about 256× / Q63 / 8 GB arenas / live bit-perfect LEDs are lore, not `NaughtAudioPlayer.exe`.
+**Everything below this line is historical.** It is not the current product contract. Ship behavior is the **CURRENT RELEASE** chapter at the top (v3.10.JD). Claims below about 256× / Q63 / 8 GB arenas / live bit-perfect LEDs are lore, not `NaughtAudioPlayer.exe`.
 
 Greetz, phase lore, April 2026 feature sheets, rituals, papers, and older engineering notes. Preserved in full; not deleted. Within this archive, material continues from newer lore toward older notes (v3.7.26 log status placed before LEGAL).
 
