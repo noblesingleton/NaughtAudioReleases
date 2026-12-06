@@ -72,7 +72,7 @@
 
 ---
 
-# CURRENT RELEASE — Naught Audio Player (v3.10.JD + 128-tap hidden SRC)
+# CURRENT RELEASE — Naught Audio Player (v3.10.JE + 128-tap hidden SRC)
 
 **Product name:** Naught Audio Player (formerly VOID Player / VoidPlayer_Clean)  
 **Website:** https://naughtaudio.com  
@@ -80,14 +80,14 @@
 
 Newest documentation first. Older release notes and historical lore follow below (newest → oldest). **Stop at the Historical documentation archive banner if you want what the binary actually does.**
 
-**Tag:** `v3.10.JD` (uniform window scale, on the JC affinity Off and the JB playlist keys) + **Naught Audio rebrand**  
+**Tag:** `v3.10.JE` (stage plates, Master Wet / Master Dry, No Background, playlist drop, on the JD window scale) + **Naught Audio rebrand**  
 **Product:** **Naught Audio Player** (formerly VOID Player / VoidPlayer_Clean; JUCE 7, Windows primary)  
 **Website:** https://naughtaudio.com  
 **License:** Free personal use = **`EULA.md`**; commercial = **`LICENSE_COMMERCIAL.md`** / considerthecoin@protonmail.com  
 **Copyright:** Timothy Hart Branton JR / Naught Audio  
 **Binary:** `NaughtAudioPlayer.exe` (title bar: **Naught Audio Player  ·  Created by Timothy Hart Branton JR**)  
-**UI skins:** **Naught Skin** combo — *CosmoNaught Cyan* / *Luxury Warm* (look only; **Luxury Warm** is the default).  
-**Dry Mode:** one-toggle plain recording path (right column). Touching a stacked control exits Dry, restores the snapshot, and keeps the control you just moved. See Controls guide.  
+**UI skins:** **Naught Skin** combo — *Luxury Warm* (default) / *CosmoNaught Cyan* (this session only) / *No Background* (blank black, and it stays on the next launch). Look only.  
+**Dry Mode:** one-toggle plain recording path (right column). **Master Wet** is the level while Dry is off. **Master Dry** is the level while Dry is on. The toggle does not move either slider. Touching a stacked control exits Dry, restores the snapshot, and keeps the control you just moved. See Controls guide.  
 **Hidden SRC:** no filter UI. Native match (file ≈ device) = no SRC. Exact 2:1 (e.g. 96k→48k) = 31-tap halfband. Any other ratio = hidden **128-tap Kaiser β=11** polyphase (256-phase tables) instead of JUCE resample. Offline proof: `tests/void_polyphase_src_test.exe` (ALL PASS). Kernel stays **32** RT taps; that is early IR, not SRC.  
 **Playlist / hover:** long names **ellipsis** at 14 pt; hover shows the full title. Billboard **keeps Unicode** letters (CJK, accents); em-dash / curly quotes still map to ASCII. Hover any control for a short plain-language tip.  
 **HU hang harden:** clicking the next track **keeps** the live Exclusive client (no WASAPI teardown mid-album). Concert DSP, natural pro-xfade, knobs, and Exclusive-as-default are unchanged. Mixed-rate click uses the existing native / halfband / polyphase attach. Native Exclusive match still happens on **Play** and the **Exclusive** checkbox.  
@@ -121,11 +121,12 @@ Newest documentation first. Older release notes and historical lore follow below
 **IX Wave 5:** Dry/Wet, Reverb Gain, and Wet Output scale the live kernel wet and the Gardner hall tail while Naught Kernel is on. Concert positions (155% / +1.6 dB / +2.2 dB) are scale 1, so the current hall stays. Pull any of the three toward the left and the room gets smaller; put it back and the hall returns. Warmth, the 7-band split, limiter floors, and Exclusive stay. This pass left the kernel wet cap at 0.12; **IY** raises that ceiling to 0.42.  
 **IY Wave 6:** Stop during a crossfade clears the blend so the next Play starts clean. A custom preset publishes the 7-band lanes, so the sound matches the file without moving a knob. Purity Mode's checkbox and the priority flag stay together. The Exclusive box matches the device that actually opened. The early-kernel ceiling is 0.42, so Concert's requested 0.14 arrives (it was clamped at 0.12) and the three room sliders can make that early room louder than Concert, up to about 0.41. Warmth, the 7-band curve, limiter floors, and Gardner's 0.18 mix constant stay.  
 **IZ exact sliders:** Click a mix slider, warmth, crossfade length, a limiter knob, or a tape-lane slider, then the arrow keys move **one real step**. Dry/Wet is 0.01 (1% on the readout). Reverb Gain and Wet Output are 0.1 dB. Warmth is 0.1. Crossfade length is 0.1 s. Limiter threshold and ceiling are 0.1 dB. Release is 10 ms. Tape lanes are 0.1, or 100 Hz on cutoff. The mouse drag is the same step, one pixel at a time, from the current value. The seek bar still jumps to where you click. Arrow keys change playlist rows only while the playlist itself has focus.  
-**JA pole honesty:** Lightning (3400 Hz), lead body / presence / air (280 / 2800 / 7500 Hz), and metallic tame (6000 Hz) use a true one-pole `exp(−2πf/sr)`. The old linear coefficient was clamped, so those filters sat near 1.7–2.7 kHz. Mix amounts stay: lightning boost 0.023, metallic cut 0.13, lead-air gain 0.006. The output is TPDF-dithered to the device word (24-bit when the device reports float or 32). A monitor line under Pro Crossfade, centered between the skin combo and Delete, shows peak hold, short-term LUFS, and correlation. The billboard above Master Volume is two lines. It does not change the samples except for that last dither. High and Air tape lanes stay off. Void-zero stays a 0.028 sub blend. Kernel 0.14 and Gardner 0.18 stay.
+**JA pole honesty:** Lightning (3400 Hz), lead body / presence / air (280 / 2800 / 7500 Hz), and metallic tame (6000 Hz) use a true one-pole `exp(−2πf/sr)`. The old linear coefficient was clamped, so those filters sat near 1.7–2.7 kHz. Mix amounts stay: lightning boost 0.023, metallic cut 0.13, lead-air gain 0.006. The output is TPDF-dithered to the device word (24-bit when the device reports float or 32). A monitor line under Pro Crossfade, centered between the skin combo and Delete, shows peak hold, short-term LUFS, and correlation. The billboard above the masters is two lines. It does not change the samples except for that last dither. High and Air tape lanes stay off. Void-zero stays a 0.028 sub blend. Kernel 0.14 and Gardner 0.18 stay.
 
 **JB playlist keys and quiet edges:** Up and Down only move the highlight. Enter and Space play that row, and the same key again stops it. Left and Right change song only while the playlist has focus, so a slider keeps its arrow keys. A burst of those keys keeps one load and the latest request. Switching folders, and Play from the start, output hard silence instead of a frozen tail sample. A live song change still holds one sample for the join. Metallic tame stays 0.13. The JA poles and the monitor line stay. The startup title is two lines. Pro Crossfade and that meter share a center between the skin combo and Delete, with a matching gap above and below the slider.  
 **JC CPU Affinity Off:** The CPU Affinity combo adds **Off** (id 6), after Intel P-cores. **Auto** (id 1) stays the ship default. Off unpins only the audio callback: that thread may run on any process core, and its ideal processor is cleared. Exclusive no longer forces that thread onto cores 2–5. The decoder and the window stay split. On an 8-core Exclusive machine that is still decoder cores 6–7 and window cores 0–1. In Shared mode, Off splits those threads around the Auto mask. Pro Audio / MMCSS stay. Loading Naught Signature Sound or Concert puts the combo back on Auto. Off is stored inside a saved preset (`cpuAffinity`). It is not a separate boot setting, and Dry does not lock it. Metallic tame stays 0.13. The JA poles, the JB keys, and Concert DSP stay. Concert boot log `v3.10.JC`.  
-**JD uniform window scale:** The window opens at the largest 1152:900 picture that fits the monitor, caption included. Resize and maximize keep that aspect, including on a short screen. The controls stay in the same places on that picture. A size change does not run the layout again and does not resample the room on every step. One present follows when the size settles. Concert DSP and CPU Affinity are unchanged. Concert boot log `v3.10.JD`.
+**JD uniform window scale:** The window opens at the largest 1152:900 picture that fits the monitor, caption included. Resize and maximize keep that aspect, including on a short screen. The controls stay in the same places on that picture. A size change does not run the layout again and does not resample the room on every step. One present follows when the size settles. Concert DSP and CPU Affinity are unchanged. Concert boot log `v3.10.JD`.  
+**JE plates and two masters:** No Background is a blank black field. Lime frames stay. It is the one skin that stays selected on the next launch. Luxury Warm is still the default, and CosmoNaught Cyan is still this session only. Drop audio onto the window to append it to the playlist. Playback keeps going, and the playing row stays put. A file the player cannot open is a status line. An empty list selects the first row and does not start it. Play starts that row. Click a stage name to open its plate. Click that name on the plate, or Close, to put it away. The checkbox only turns the stage on or off. Horn has Air and Bite. Console has Presence and Drive. Kernel has Early mix plus Dry/Wet, Reverb Gain, and Wet Output. Limiter Threshold, Ceiling, and Release are sliders on their plate. Soft Clip has Warmth Drive and Tape or Tube. Every Concert detent is the same number as JD. Master Wet and Master Dry are separate. Transport gain stays 1 except a hard mute. One listening gain is applied once, after the stack and before the last-good capture. Load Audio, Load Folder, Load IR, Prev, and Next are solid black so the rack wordmark does not show through. Play stays the green glass. Prev and Next under the playlist take the same step as Left and Right. The space under CPU Affinity is the waveform of the loaded file. Click it to seek. The level meter is a vertical pair under Naught Limiter, down the right side. The file picture is built off the audio thread. Concert boot log `v3.10.JE`.
 
 ---
 
@@ -161,6 +162,8 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | **Quiet scrap when switching folders or pressing Play** | **Fixed (JB)** | Folder load and Play from the start hard-zero. A live song change still holds one sample for the join. Enter and Space play or stop the highlighted row. Left and Right change song while the playlist has focus. Up and Down only move the highlight. |
 | **No way to let Windows place the audio thread** | **Added (JC)** | CPU Affinity **Off** unpins only the audio callback (full process mask, ideal processor cleared). Exclusive no longer forces that thread onto cores 2–5. The decoder and the window stay split. **Auto** stays the default. Signature / Concert load selects Auto again. |
 | **Top and bottom controls fall off a short screen** | **Fixed (JD)** | The window opens fitted to the work area. Resize and maximize keep the 1152:900 picture, so the same controls stay on screen at a smaller or larger size. |
+| **Rack too crowded to read** | **Changed (JE)** | Dry/Wet, Reverb Gain, Wet Output, Warmth, Saturation, and the limiter sliders sit on plates opened from the stage name. The checkbox only turns that stage on or off. No Background is a blank black field and it persists. |
+| **Empty band under CPU Affinity** | **Changed (JE)** | That space is the loaded file’s waveform. Click it to seek. The level meter is a vertical pair under Naught Limiter, down the right side. |
 
 ### Exclusive mode — what users should know
 
@@ -181,7 +184,8 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | `_restore_points/pre_pole_fidelity_v310IZ_20261115_143914` | **Before** JA pole honesty, dither, and the monitor line |
 | `_restore_points/pre_playlist_keys_v310JA_20261115_152922` | **Before** JB playlist keys and the quiet folder / Play edges |
 | `_restore_points/pre_window_scale_v310JC_20261129_214926` | **Before** JD uniform window scale |
-| Current tree | **JD** = the window scales the 1152×900 picture. Resize and maximize keep that aspect. JC affinity Off stays. Metallic tame stays 0.13. |
+| `_restore_points/pre_plates_masters_v310JD_20261205_211024` | **Before** JE plates, two masters, No Background, and playlist drop |
+| Current tree | **JE** = stage plates, Master Wet / Master Dry, No Background, playlist append, Prev/Next, waveform above the seek bar, vertical level meter under Naught Limiter. The window still scales the 1152×900 picture. JC affinity Off stays. Metallic tame stays 0.13. Concert boot log `v3.10.JE`. |
 
 ### This session — Plans A–C (HO → HR + Plan C) then HS/HT (playlist + tips) then HU/HV/HW (click-next hang + join)
 
@@ -228,6 +232,7 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | **JB** | Enter and Space play or stop the highlighted playlist row. Left and Right change song while the playlist has focus. Up and Down only move the highlight. Folder switch and Play from the start hard-zero. Metallic tame stays 0.13. Concert boot log `v3.10.JB`. |
 | **JC** | CPU Affinity combo **Off** (id 6). The audio callback uses the full process mask and clears its ideal processor. Exclusive does not force that thread onto cores 2–5. Decoder and window stay split around Exclusive cores 2–5 (8-core: decoder 6–7, window 0–1) or around the Shared Auto mask. Pro Audio / MMCSS stay. Auto (id 1) stays the default. Signature / Concert preset load still selects Auto. Off is stored in a saved preset, not as its own boot setting. Dry does not lock affinity. Concert DSP unchanged. Concert boot log `v3.10.JC`. |
 | **JD** | The window opens fitted to the monitor and can be resized or maximized. The picture stays 1152:900, so a short screen and a 2K screen show the same layout. The design surface is not laid out again on each size message. Concert DSP unchanged. Concert boot log `v3.10.JD`. |
+| **JE** | No Background persists. Drop appends and leaves playback up. A stage name opens one plate; the checkbox only turns that stage on or off. Master Wet and Master Dry. Transport gain stays 1. Prev and Next under the playlist. The waveform fills the space above the seek bar. The level meter stands under Naught Limiter. Concert detents unchanged. Concert boot log `v3.10.JE`. |
 | **Plan C** | Hidden SRC emit uses **256-phase Kaiser tables** (lerp) instead of per-sample `sinc`. **128 taps / β=11** / cutoff 0.88 (was 80 / β=9). EOF pad actually sees end-of-file. Offline proof: `tests/void_polyphase_src_test.exe`. Native match and exact 2:1 halfband unchanged. |
 | **Gardner IR tail** | `kUseGardnerIrTail = true`. Kernel nose (32 RT / 128 store). Loaded IR: uniformly partitioned conv (time-domain first partition zeroed; FFT overlap-save tail, cap 196608 taps). **Exclusive 44.1/48k and Shared** run the tail (44.1 Exclusive soak: 768 parts, `lastCbMs` 3–8). **Exclusive ≥88.2 kHz** keeps the 8-line FDN (96k Exclusive + 768 parts measured `lastCbMs` 28 &gt; ~21 ms quantum). Numeric: `tests/void_gardner_test.exe`. Restore: `_restore_points/pre_gardner_ir_20260817_150000`. |
 | **Arithmetic suite** | `tests/void_arithmetic_test.exe` **ALL PASS** — Q30 convert/mul/sat/softclip, halfband 2:1, Dry pre-clamp skip, VoidKernel impulse/determinism. |
@@ -280,15 +285,15 @@ Canonical copy also on [naughtaudio.com](https://naughtaudio.com) → Research.
 
 # Controls guide (plain language)
 
-You do **not** need to be an audiophile to use NAUGHT. Start with defaults, load music, press Play. Use this section when you wonder “what does this knob do?”
+You do **not** need to be an audiophile to use NAUGHT. Start with defaults, load music, press Play. Use this section when you wonder what a control does.
 
 **Quick start**
 
-1. **Load Folder** (or **Load Audio**) — pick your music.  
+1. **Load Folder** (or **Load Audio**) — pick your music. You can also drop files onto the window. They are added to the playlist.  
 2. Optional: **Load IR** — pick a reverb “space” file (impulse response).  
 3. Leave **Exclusive** ON if you want best sound and can give NAUGHT the sound device.  
 4. Press **Play**.  
-5. Adjust **Master Volume** first. Only then touch wet/reverb if you want more space.
+5. Adjust **Master Wet** first. **Master Dry** is the level only while Dry Mode is on. Open a stage plate only when you want more space or color.
 
 **Tip:** If something sounds broken after changing **Exclusive** or **Buffer Size**, press **Stop**, change the setting, wait for the status line, then **Play** again.
 
@@ -306,6 +311,10 @@ You do **not** need to be an audiophile to use NAUGHT. Start with defaults, load
 | **Play / Stop** | Starts or stops playback. Green = ready to play; red = playing. **Stop during a playlist crossfade clears the blend**, so the next Play starts clean. | Main control. |
 | **Playlist** | List of loaded tracks. Click a row to switch tracks (keeps Exclusive; short mute, cosine unmute, then the next file — including the last row). Highlight with Up or Down, then Enter or Space plays that row; the same key again stops. Left and Right change song only while the playlist has focus. Long names cut with **…** at a readable size; hover for the full title (Unicode filenames included). | Pick a song; don’t need to reload the folder. |
 | **Seek bar** | Scrub through the current track (drag). While Exclusive or playback is live, the length comes from the clock and the jump runs on a worker. | Jump in the song. |
+| **Waveform** | The picture of the loaded file, in the space under CPU Affinity. Click it to move through the song. The scan stays off the audio thread. | Empty until a file is loaded. |
+| **Level meter** | Vertical L and R bars under Naught Limiter, down the right side. | Read-only. Peak, LUFS, and correlation stay on the floor line. |
+| **Prev / Next** | Step to the previous or next playlist row. Same step as Left and Right. | Under the playlist. An empty list does nothing. |
+| **Drop** | Drop audio onto the window. The files are added to the playlist. Playback keeps going, and the playing row stays put. | An empty list selects the first row and does not start it. Press **Play** to start that row. |
 | **Time labels** | Show current time and length. | Read-only. |
 | **Status billboard** | Top message strip: track name, settings feedback, errors. Filenames keep **Unicode** letters; fancy dashes/quotes are flattened so the font cannot tofu. | Read when something changes. Hover any other control for a tip. |
 
@@ -317,10 +326,11 @@ You do **not** need to be an audiophile to use NAUGHT. Start with defaults, load
 
 | Control | What it does (simple) | Beginner guidance |
 |---------|------------------------|-------------------|
-| **Master Volume** | Overall loudness of everything leaving the player. | **Start here.** If it’s too quiet/loud, this is the first fix. |
-| **Dry / Wet** | Balance between the **dry** signal (the recording itself) and the **wet** signal (reverb/space/processing). Higher = more “in a room / hall.” | Leave near Concert default until you understand reverb. 0% = mostly dry song; higher % = more effect. |
-| **Reverb Gain (dB)** | How strong the reverb engine is driven (how “loud” the space is inside the wet path). | Raise for bigger halls; lower if reverb drowns the music. |
-| **Wet Output (dB)** | Final volume of the wet (effect) path after reverb (Wet Output Gain). Hover for the full name. | Fine-tune reverb level without changing dry volume as much. |
+| **Master Wet** | Loudness while Dry Mode is off. **0.0 dB** is unity. | **Start here.** If it’s too quiet or too loud, this is the first fix. |
+| **Master Dry** | Loudness while Dry Mode is on. **0.0 dB** is unity. The Dry Mode checkbox does not move either master. | Set it when you want the plain track at its own level. |
+| **Dry / Wet** | Balance between the **dry** signal (the recording itself) and the **wet** signal (reverb/space/processing). Higher = more “in a room / hall.” It lives on the **Naught Kernel** plate. | Leave near Concert default (155%) until you understand reverb. 0% = mostly dry song; higher % = more effect. |
+| **Reverb Gain (dB)** | How strong the reverb engine is driven (how “loud” the space is inside the wet path). On the **Naught Kernel** plate. | Concert is +1.6 dB. Raise for bigger halls; lower if reverb drowns the music. |
+| **Wet Output (dB)** | Final volume of the wet (effect) path after reverb. On the **Naught Kernel** plate. | Concert is +2.2 dB. Fine-tune reverb level without changing the dry song as much. |
 
 With **Naught Kernel** on and an IR loaded, **Dry / Wet**, **Reverb Gain**, and **Wet Output** also scale the early kernel and the Gardner hall tail. Concert positions (155% / +1.6 dB / +2.2 dB) are scale 1, the current hall. Move any of the three and the room follows, both quieter and louder. The early kernel stores Concert’s **0.14** and can rise with that room, up to a ceiling of **0.42**.
 
@@ -344,29 +354,33 @@ With **Naught Kernel** on and an IR loaded, **Dry / Wet**, **Reverb Gain**, and 
 
 ## Tone & character (the “NAUGHT sound”)
 
+**Stage plates.** Click a stage **name** to open its plate. Click that same name again, or **Close**, to put it away. The **checkbox** only turns the stage on or off. One plate at a time. A value you set while a stage is off is kept, and you hear it when the checkbox is on.
+
 | Control | What it does (simple) | Beginner guidance |
 |---------|------------------------|-------------------|
 | **Dry Mode** | One switch (right column) that turns off the signature effects stack so you hear the plain recording. **OFF restores your previous settings.** Touching a stacked control (Tape, Kernel, Soft Clip, Console, Horn, Limiter, Bypass, Saturation, Warmth, wet sliders, upsample, preset, …) **exits Dry**, restores the snapshot, and **keeps the control you just moved**. | Use for A/B “room vs track.” Default **OFF**. See the Dry Mode section below. |
 | **Soft Clip Dry** | Analog warmth: gentle saturation on the dry path so peaks don’t hard-clip. Hover for the tip. | ON by default. OFF for a colder, more clinical dry tone. |
-| **Warmth Drive** | How hard that warmth is pushed (drive amount). The top of the slider plateaus in the tape, console, and soft-clip curves. | Higher = thicker until that plateau; lower = cleaner. Concert sits where the knob still moves the sound. |
-| **Saturation Type** | Flavor of that warmth: **Off**, **Tape**, or **Tube**. | Tape = smoother tape-like; Tube = different harmonic flavor. Off = no sat type path. |
+| **Warmth Drive** | How hard that warmth is pushed. It lives on the **Soft Clip Dry** plate. The top of the slider plateaus in the tape, console, and soft-clip curves. Concert is **5.45x**. The step is 0.1, and 5.45 stays put. | Higher = thicker until that plateau; lower = cleaner. Leave it at 5.45x for the Concert sound. |
+| **Saturation Type** | Flavor of that warmth: **Off**, **Tape (tanh)**, or **Tube (atan)**. On the **Soft Clip Dry** plate. | Concert is Tape. Tube is a different harmonic flavor. Off skips that sat path. Soft Clip off does not zero the warmth number. |
 | **Full Fixed-Point Path** | Q30 is the live Signature wet identity. | **No user toggle** (hidden). The old switch only poked an unused engine. |
-| **Naught Kernel** | Short early-reflection nose of a **loaded** impulse. Silent until **Load IR**. Concert stores **0.14** of that nose. The ceiling is **0.42**, so a louder Dry/Wet, Reverb Gain, or Wet Output can raise it. OFF still leaves the longer early FIR and the late tail if Bypass is off. | ON by default (Concert). Lives in the main toggle row (old Full Fixed-Point slot), next to Multi-Band Tape. |
-| **NAUGHT Console** | Console-style tone color (mix desk character). | ON for signature; OFF for cleaner path. |
-| **NAUGHT Horn** | Forward “horn/presence” lift in the mid-highs. | ON for signature edge; OFF if too bright. |
-| **NAUGHT Limiter** | Keeps peaks from blowing past a ceiling (safety + loudness control). | Leave ON unless you know you want un-limited peaks. |
+| **Naught Kernel** | Short early-reflection nose of a **loaded** impulse. Silent until **Load IR**. The plate holds Early mix (Concert **0.14**), Dry/Wet, Reverb Gain, and Wet Output. The ceiling is **0.42**, so a louder room can raise that nose. OFF still leaves the longer early FIR and the late tail if Bypass is off. | ON by default (Concert). The name opens the plate. The checkbox only turns the kernel on or off. |
+| **NAUGHT Console** | Console-style tone color (mix desk character). The plate has Presence (Concert **1.00x**) and Drive (Concert **1.00x**). Drive at 1.00x keeps the Concert warmth formula. | ON for signature; OFF for a cleaner path. The name opens the plate. |
+| **NAUGHT Horn** | Forward “horn/presence” lift in the mid-highs. The plate has Air (Concert **1.00x**) and Bite (Concert **1.02**). | ON for signature edge; OFF if too bright. The name opens the plate. |
+| **NAUGHT Limiter** | Keeps peaks from blowing past a ceiling (safety + loudness control). Threshold, Ceiling, and Release are sliders on its plate. | Leave ON unless you know you want unlimited peaks. The name opens the plate. The checkbox only turns the limiter on or off. |
 | **Bypass Reverb** | Turns off the room: kernel FIR, early FIR, and the late tail. Tape, console, horn, limiter, and soft-clip stay. | Use to A/B “with room” vs “no room.” No room until **Load IR**. |
-| **NAUGHT Multi-Band Tape** | Master switch for tape. **Warmth Drive** is the full-band glue. The 7-band panel is live: drive, compression, and roll-off change that lane. Enabled off bypasses the lane and keeps the sound. | ON for signature glue. Concert lane drives are light (about 1.10–1.20). |
+| **NAUGHT Multi-Band Tape** | Master switch for tape. **Warmth Drive** is the full-band glue. The 7-band panel is live: drive, compression, and roll-off change that lane. Enabled off bypasses the lane and keeps the sound. | ON for signature glue. Click the **name** to open the panel. The checkbox only turns tape on or off. Concert lane drives are light (about 1.10–1.20). |
 
 ---
 
-## Limiter knobs (when Limiter is ON)
+## Limiter plate
+
+Click the **Naught Limiter** name. The checkbox does not open this plate. Concert is **−1.8 dB** / **−0.3 dB** / **500 ms**.
 
 | Control | What it does (simple) |
 |---------|------------------------|
-| **Threshold** | How loud a signal must get before limiting starts. Knob is **−3 to 0 dB**, the range the limiter uses. Lower = sooner. Click the knob: arrows and the mouse move **0.1 dB**. |
-| **Ceiling** | Maximum peak allowed out. Knob is **−1.0 to −0.3 dB**, the range the limiter uses. Click the knob: arrows and the mouse move **0.1 dB**. |
-| **Release** | How fast the limiter lets go after a loud peak. Longer = smoother, more “glued”; shorter = faster recovery. Click the knob: arrows and the mouse move **10 ms**. |
+| **Threshold** | How loud a signal must get before limiting starts. Slider is **−3 to 0 dB**, the range the limiter uses. Lower = sooner. Click the slider: arrows and the mouse move **0.1 dB**. |
+| **Ceiling** | Maximum peak allowed out. Slider is **−1.0 to −0.3 dB**, the range the limiter uses. Click the slider: arrows and the mouse move **0.1 dB**. |
+| **Release** | How fast the limiter lets go after a loud peak. Longer = smoother, more “glued”; shorter = faster recovery. Range **50–500 ms**. Click the slider: arrows and the mouse move **10 ms**. |
 
 ---
 
@@ -380,7 +394,7 @@ With **Naught Kernel** on and an IR loaded, **Dry / Wet**, **Reverb Gain**, and 
 
 ## Multi-Band Tape panel (7 bands)
 
-Opens when **NAUGHT Multi-Band Tape** is turned ON. **Warmth Drive** is the full-band glue. These knobs are live: drive, compression, and roll-off run on that lane in Q30. Enabled off bypasses the lane and keeps its sound. Loading a preset publishes the lanes immediately. Loading **NAUGHT Signature Sound** writes the Concert lanes (about 1.10–1.20). Click a lane slider: arrows and the mouse move **0.1**, or **100 Hz** on cutoff. The lanes run from deep bass to airy highs:
+Opens when you click the **Naught Multi-Band Tape** name. The checkbox only turns tape on or off. **Warmth Drive** on the Soft Clip plate is the full-band glue. These lane sliders are live: drive, compression, and roll-off run on that lane in Q30. Enabled off bypasses the lane and keeps its sound. Loading a preset publishes the lanes immediately. Loading **NAUGHT Signature Sound** writes the Concert lanes (about 1.10–1.20). Click a lane slider: arrows and the mouse move **0.1**, or **100 Hz** on cutoff. The lanes run from deep bass to airy highs:
 
 | Band (typical) | Frequency region (plain English) |
 |----------------|----------------------------------|
@@ -426,7 +440,7 @@ Safe daily driver (HF/HK Concert intent):
 - Q30 is always the Signature wet path (no Fixed-Point toggle)  
 - CPU Affinity **Auto**  
 - Tape / Console / Horn / Limiter **ON** as shipped  
-- Master Volume to taste  
+- **Master Wet** to taste. **Master Dry** is the level while Dry Mode is on  
 
 Only change more controls after you’re comfortable with Play/Stop and volume.
 
@@ -438,12 +452,13 @@ Near the preset controls is a combo labeled **Naught Skin** (it sits where the o
 
 | Choice | What you get |
 |--------|----------------|
-| **Luxury Warm** (**default**) | Warm listening-room art, classic tape plate, lime / gold-green UI accents. |
-| **CosmoNaught Cyan** | Alien / cyan-neon chamber art, cyber tape panel, cyan UI accents. |
+| **Luxury Warm** (**default**) | Warm listening-room art, classic plate art, lime / gold-green UI accents. |
+| **CosmoNaught Cyan** | Alien / cyan-neon chamber art, cyber plate art, cyan UI accents. This choice lasts for this session only. |
+| **No Background** | Blank black field. Lime frames stay. This is the one skin that stays selected on the next launch. |
 
 **Important:** Skin swap is **appearance only**. It does **not** change the audio engine, Exclusive mode, buffer size, or any DSP. Safe to flip anytime (including while stopped or playing).
 
-Your choice is saved automatically (app settings under Naught Audio) and restored next launch. First launch (no saved preference) uses **Luxury Warm**.
+Luxury Warm is the first-launch skin. Choosing Luxury Warm or No Background is saved under Naught Audio and restored next launch. CosmoNaught Cyan is not. A later launch with no saved No Background choice comes back to Luxury Warm.
 
 **Naught Vision (beta):** The Vision button is **hidden for now**. The feature still exists in the code, but it needs a local ComfyUI / Flux Schnell setup and is **not** plug-and-play. Most users would think it was broken without a long install. See advanced Vision notes later in the README if you want to set it up yourself.
 
@@ -457,7 +472,7 @@ Your choice is saved automatically (app settings under Naught Audio) and restore
 
 Think of Naught’s normal sound as “the recording plus a concert room and some analog color” (space, tape, warmth, gentle peak control). **Dry Mode turns that stack off** so you hear the track itself — no hall, no tape glue, no horn lift — just the file through the player.
 
-You do **not** need to know what reverb, IR, or soft-clip mean. Flip **Dry Mode ON**, press Play, compare. Flip **Dry Mode OFF** and your previous knobs/toggles come back automatically.
+You do **not** need to know what reverb, IR, or soft-clip mean. Flip **Dry Mode ON**, press Play, compare. Flip **Dry Mode OFF** and your previous settings come back automatically. **Master Dry** is the level while this is on. **Master Wet** is the level while this is off. The toggle does not move either slider.
 
 | Dry Mode | What you hear |
 |----------|----------------|
@@ -479,12 +494,12 @@ You do **not** need to know what reverb, IR, or soft-clip mean. Flip **Dry Mode 
 
 **What “dryest” means here:** as close as possible to the plain recording leaving the player — **no reverb/space**, **no signature color**, **no tape/warmth/presence** — just the file (with only the unavoidable player plumbing: decode, buffering, volume, and your device).
 
-You do **not** need to understand DSP. Prefer **Dry Mode**. The manual checklist below is only if you want to tweak individual knobs yourself.
+You do **not** need to understand DSP. Prefer **Dry Mode**. The manual checklist below is only if you want to turn the stages off yourself. The sliders named below live on the stage plates. Click the stage name to reach them.
 
 ### Before you start
 1. **Load** a track (**Load Audio** or **Load Folder**).  
 2. Press **Stop** if something is playing (easier to flip toggles calmly).  
-3. Set **Master Volume** to a comfortable level (you can fine-tune after).
+3. Set **Master Wet** to a comfortable level (you can fine-tune after). While Dry Mode is on, use **Master Dry**.
 
 ### Recommended: use the Dry Mode toggle
 
@@ -513,7 +528,7 @@ Turn these **OFF** one by one:
 8. **Kernel** (Naught Kernel) — **OFF**  
 9. **Limiter** — **OFF** if you want zero peak management (optional: leave **ON** for safety on hot masters; it is not “reverb,” but it can change loudness shape)
 
-**C. Clean the “character” knobs**
+**C. Clean the character sliders**
 
 10. **Warmth Drive** — lowest / zero if Soft Clip is already off (harmless either way).  
 11. **Saturation Type** — **Off** (if the combo offers Off / Tape / Tube).  
@@ -549,7 +564,8 @@ Turn these **OFF** one by one:
 | Kernel | **OFF** |
 | Limiter | **OFF** (or ON for peak safety) |
 | Upsampling | **Off** |
-| Master Volume | To taste |
+| Master Wet | To taste while Dry Mode is off |
+| Master Dry | To taste while Dry Mode is on |
 
 ### Getting back to the “Naught sound”
 
@@ -779,7 +795,7 @@ Exclusive path policy: **no lastGood inject / enterLate clear+return** that rewr
 | **Soft Clip Dry + Warmth Drive** | Dry-path saturation | ON; Tape/Tube/Off combo |
 | **Polyphase softclip OS** | Cascaded half-band stages from upsample factor | x2 ship; max x16 UI |
 | **7-band multi-band tape** | Sub…Brilliance drive/comp/roll | ON; panel per-band |
-| **NAUGHT Limiter** | True-peak style lookahead, Q30 delay/env | ON; thr/ceiling/release knobs |
+| **NAUGHT Limiter** | True-peak style lookahead, Q30 delay/env | ON; threshold, ceiling, and release are sliders on the limiter plate |
 
 ### 7.7 Softclip / oversample budgeting (RT)
 - UI factor → stage count (x2→1 stage … x16→4 stages).  
@@ -1145,7 +1161,7 @@ Confirm at startup (log):
 
 # Prior stable release notes
 
-The notes in this section describe **v3.10.CC** (July 2026). Buffer lists, the upsample default, and the 0.2 s crossfade below are CC. They are not the v3.10.JD contract. Current behavior is the **CURRENT RELEASE** chapter at the top.
+The notes in this section describe **v3.10.CC** (July 2026). Buffer lists, the upsample default, and the 0.2 s crossfade below are CC. They are not the v3.10.JE contract. Current behavior is the **CURRENT RELEASE** chapter at the top.
 
 # STABLE RELEASE — VOID PLAYER v3.10.CC (July 12, 2026)
 
@@ -1280,7 +1296,7 @@ Confirm at startup:
 
 # Historical documentation archive
 
-**Everything below this line is historical.** It is not the current product contract. Ship behavior is the **CURRENT RELEASE** chapter at the top (v3.10.JD). Claims below about 256× / Q63 / 8 GB arenas / live bit-perfect LEDs are lore, not `NaughtAudioPlayer.exe`.
+**Everything below this line is historical.** It is not the current product contract. Ship behavior is the **CURRENT RELEASE** chapter at the top (v3.10.JE). Claims below about 256× / Q63 / 8 GB arenas / live bit-perfect LEDs are lore, not `NaughtAudioPlayer.exe`.
 
 Greetz, phase lore, April 2026 feature sheets, rituals, papers, and older engineering notes. Preserved in full; not deleted. Within this archive, material continues from newer lore toward older notes (v3.7.26 log status placed before LEGAL).
 
