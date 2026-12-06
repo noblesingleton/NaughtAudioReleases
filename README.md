@@ -72,7 +72,7 @@
 
 ---
 
-# CURRENT RELEASE — Naught Audio Player (v3.10.JE + 128-tap hidden SRC)
+# CURRENT RELEASE — Naught Audio Player (v3.10.JF + 128-tap hidden SRC)
 
 **Product name:** Naught Audio Player (formerly VOID Player / VoidPlayer_Clean)  
 **Website:** https://naughtaudio.com  
@@ -80,7 +80,7 @@
 
 Newest documentation first. Older release notes and historical lore follow below (newest → oldest). **Stop at the Historical documentation archive banner if you want what the binary actually does.**
 
-**Tag:** `v3.10.JE` (stage plates, Master Wet / Master Dry, No Background, playlist drop, on the JD window scale) + **Naught Audio rebrand**  
+**Tag:** `v3.10.JF` (stereo DSF and uncompressed DFF as 176.4 kHz PCM, on the JE plates) + **Naught Audio rebrand**  
 **Product:** **Naught Audio Player** (formerly VOID Player / VoidPlayer_Clean; JUCE 7, Windows primary)  
 **Website:** https://naughtaudio.com  
 **License:** Free personal use = **`EULA.md`**; commercial = **`LICENSE_COMMERCIAL.md`** / considerthecoin@protonmail.com  
@@ -127,6 +127,7 @@ Newest documentation first. Older release notes and historical lore follow below
 **JC CPU Affinity Off:** The CPU Affinity combo adds **Off** (id 6), after Intel P-cores. **Auto** (id 1) stays the ship default. Off unpins only the audio callback: that thread may run on any process core, and its ideal processor is cleared. Exclusive no longer forces that thread onto cores 2–5. The decoder and the window stay split. On an 8-core Exclusive machine that is still decoder cores 6–7 and window cores 0–1. In Shared mode, Off splits those threads around the Auto mask. Pro Audio / MMCSS stay. Loading Naught Signature Sound or Concert puts the combo back on Auto. Off is stored inside a saved preset (`cpuAffinity`). It is not a separate boot setting, and Dry does not lock it. Metallic tame stays 0.13. The JA poles, the JB keys, and Concert DSP stay. Concert boot log `v3.10.JC`.  
 **JD uniform window scale:** The window opens at the largest 1152:900 picture that fits the monitor, caption included. Resize and maximize keep that aspect, including on a short screen. The controls stay in the same places on that picture. A size change does not run the layout again and does not resample the room on every step. One present follows when the size settles. Concert DSP and CPU Affinity are unchanged. Concert boot log `v3.10.JD`.  
 **JE plates and two masters:** No Background is a blank black field. Lime frames stay. It is the one skin that stays selected on the next launch. Luxury Warm is still the default, and CosmoNaught Cyan is still this session only. Drop audio onto the window to append it to the playlist. Playback keeps going, and the playing row stays put. A file the player cannot open is a status line. An empty list selects the first row and does not start it. Play starts that row. Click a stage name to open its plate. Click that name on the plate, or Close, to put it away. The checkbox only turns the stage on or off. Horn has Air and Bite. Console has Presence and Drive. Kernel has Early mix plus Dry/Wet, Reverb Gain, and Wet Output. Limiter Threshold, Ceiling, and Release are sliders on their plate. Soft Clip has Warmth Drive and Tape or Tube. Every Concert detent is the same number as JD. Master Wet and Master Dry are separate. Transport gain stays 1 except a hard mute. One listening gain is applied once, after the stack and before the last-good capture. Load Audio, Load Folder, and Load IR are a near-solid black glass. The rack wordmark sits behind Load Folder, so those three stay darker than the playlist. Play and Stop are a slightly clear green and red. Prev and Next stay solid black. Every UI letter has a one-pixel black halo so the lime stays readable on the room. Prev and Next under the playlist take the same step as Left and Right. The space under CPU Affinity is the waveform of the loaded file, on the same glass as the playlist. Click it to seek. The level meter is a vertical pair under Naught Limiter, on that same glass, down the right side. The file picture is built off the audio thread. Concert boot log `v3.10.JE`.
+**JF DSD as 176.4 PCM:** Stereo DSF and uncompressed DFF open as 176.4 kHz PCM and play through the existing Concert stack. A Kaiser low-pass runs on the readahead thread, one block at a time. A seek starts that filter again from the file bits. The billboard says DSD as 176.4 PCM. This is a conversion, not bit-perfect DSD. DST, mono, multichannel, and rates that do not divide evenly onto 176.4, including 48 kHz-family DSD, do not open. 88.2 is not the landing. 192 is not the landing. Load IR stays PCM. Concert detents are unchanged. Concert boot log `v3.10.JF`.
 
 ---
 
@@ -165,13 +166,14 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | **Rack too crowded to read** | **Changed (JE)** | Dry/Wet, Reverb Gain, Wet Output, Warmth, Saturation, and the limiter sliders sit on plates opened from the stage name. The checkbox only turns that stage on or off. No Background is a blank black field and it persists. |
 | **Empty band under CPU Affinity** | **Changed (JE)** | That space is the loaded file’s waveform, on the same glass as the playlist. Click it to seek. The level meter is a vertical pair under Naught Limiter, on that same glass, down the right side. |
 | **Lime text lost on the room** | **Changed (JE)** | Every UI letter has a one-pixel black halo. The fringe disappears on black glass and shows where the photo or the rack wordmark sits behind a letter. |
+| **DSD files did not open** | **Added (JF)** | Stereo DSF and uncompressed DFF open as 176.4 kHz PCM through Concert. The billboard says DSD as 176.4 PCM. DST, mono, multichannel, and rates that do not land on 176.4 stay unsupported. |
 
 ### Exclusive mode — what users should know
 
 - **ON (default Concert):** best quality / low-latency path to the DAC. **Other apps usually cannot play sound on that device until you switch to Shared or quit NAUGHT.**
 - **OFF (Shared):** Windows mixes NAUGHT with browsers, Discord, system sounds, etc.
 - **Toggling Exclusive while a track is loaded:** playback **stops** while the device reopens, then auto-resumes from the same position when the new client is live. **Exclusive OFF (Shared)** always resumes after Shared opens. **Exclusive ON** resumes only if Exclusive actually opened — and Play will not run a second exclusive reopen (that was the static path). If Exclusive fails and falls back to Shared, press **Play**. There is a short mute, not a seamless hot-swap.
-- **Clicking the next playlist row (HU / HV / HW / HX / HY / HZ / IA / IB / IC / ID / IE / IF / IG / IH / II / IJ / IK / IL):** does **not** reopen Exclusive. The current client stays up; the next file attaches with native match, halfband, or hidden polyphase. Pitch stays correct. Mute **holds the last sample** until the new file is attached, then **one** cosine join. Rapid clicks load the last row you hit. Live click **starts at sample 0** (worker rewind + 2-chunk nose). Fill thread is **pinned off the UI cores**. Wrap-next does **not** TimeSlice-fill the last file in the background (that busy-spun). TimeSlice **always waits ≥5 ms**. The leftover **30 s next-file decoder is off**. Natural album wrap still happens when the last track actually ends; that commit **steals** wrap-next (no rebuild / remute). Empty-player clocks show **`0:00 / 0:00`** on the first frame. To native-match a different file rate, use **Play** or the Exclusive checkbox (those still drain, then reopen).
+- **Clicking the next playlist row (HU / HV / HW / HX / HY / HZ / IA / IB / IC / ID / IE / IF / IG / IH / II / IJ / IK / IL):** does **not** reopen Exclusive. The current client stays up; the next file attaches with native match, halfband, or hidden polyphase. Pitch stays correct. Mute **holds the last sample** until the new file is attached, then **one** cosine join. Rapid clicks load the last row you hit. Live click **starts at sample 0** (worker rewind + 2-chunk nose). Fill thread is **pinned off the UI cores**. Wrap-next does **not** TimeSlice-fill the last file in the background (that busy-spun). TimeSlice **always waits ≥5 ms**. The leftover **30 s next-file decoder is off**. Natural album wrap still happens when the last track actually ends; that commit **steals** wrap-next (no rebuild / remute). Empty-player clocks show **`0:00 / 0:00`** on the first frame. To native-match a different file rate, use **Play** or the Exclusive checkbox (those still drain, then reopen). A stereo DSF or uncompressed DFF is already 176.4 kHz PCM before that attach, so click-next still does not reopen Exclusive.
 
 ### Restore points (recent)
 
@@ -186,7 +188,7 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | `_restore_points/pre_playlist_keys_v310JA_20261115_152922` | **Before** JB playlist keys and the quiet folder / Play edges |
 | `_restore_points/pre_window_scale_v310JC_20261129_214926` | **Before** JD uniform window scale |
 | `_restore_points/pre_plates_masters_v310JD_20261205_211024` | **Before** JE plates, two masters, No Background, and playlist drop |
-| Current tree | **JE** = stage plates, Master Wet / Master Dry, No Background, playlist append, Prev/Next, waveform above the seek bar, vertical level meter under Naught Limiter. The waveform and the meter use the playlist glass. UI letters have a one-pixel black halo. The window still scales the 1152×900 picture. JC affinity Off stays. Metallic tame stays 0.13. Concert boot log `v3.10.JE`. |
+| Current tree | **JF** = stereo DSF and uncompressed DFF open as 176.4 kHz PCM through Concert. The low-pass is on the readahead thread. The billboard says DSD as 176.4 PCM. DST, mono, multichannel, and rates that do not land on 176.4 do not open. JE plates, two masters, waveform, meter, and the one-pixel halo stay. Concert boot log `v3.10.JF`. |
 
 ### This session — Plans A–C (HO → HR + Plan C) then HS/HT (playlist + tips) then HU/HV/HW (click-next hang + join)
 
@@ -234,6 +236,7 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | **JC** | CPU Affinity combo **Off** (id 6). The audio callback uses the full process mask and clears its ideal processor. Exclusive does not force that thread onto cores 2–5. Decoder and window stay split around Exclusive cores 2–5 (8-core: decoder 6–7, window 0–1) or around the Shared Auto mask. Pro Audio / MMCSS stay. Auto (id 1) stays the default. Signature / Concert preset load still selects Auto. Off is stored in a saved preset, not as its own boot setting. Dry does not lock affinity. Concert DSP unchanged. Concert boot log `v3.10.JC`. |
 | **JD** | The window opens fitted to the monitor and can be resized or maximized. The picture stays 1152:900, so a short screen and a 2K screen show the same layout. The design surface is not laid out again on each size message. Concert DSP unchanged. Concert boot log `v3.10.JD`. |
 | **JE** | No Background persists. Drop appends and leaves playback up. A stage name opens one plate; the checkbox only turns that stage on or off. Master Wet and Master Dry. Transport gain stays 1. Prev and Next under the playlist. The waveform fills the space above the seek bar, on the playlist glass. The level meter stands under Naught Limiter, on that same glass. UI letters have a one-pixel black halo. Concert detents unchanged. Concert boot log `v3.10.JE`. |
+| **JF** | Stereo DSF and uncompressed DFF open as 176.4 kHz PCM through Concert. The low-pass runs on the readahead thread. The billboard says DSD as 176.4 PCM. Not bit-perfect. DST, mono, multichannel, and non-176.4 rates do not open. Load IR stays PCM. Concert detents unchanged. Concert boot log `v3.10.JF`. |
 | **Plan C** | Hidden SRC emit uses **256-phase Kaiser tables** (lerp) instead of per-sample `sinc`. **128 taps / β=11** / cutoff 0.88 (was 80 / β=9). EOF pad actually sees end-of-file. Offline proof: `tests/void_polyphase_src_test.exe`. Native match and exact 2:1 halfband unchanged. |
 | **Gardner IR tail** | `kUseGardnerIrTail = true`. Kernel nose (32 RT / 128 store). Loaded IR: uniformly partitioned conv (time-domain first partition zeroed; FFT overlap-save tail, cap 196608 taps). **Exclusive 44.1/48k and Shared** run the tail (44.1 Exclusive soak: 768 parts, `lastCbMs` 3–8). **Exclusive ≥88.2 kHz** keeps the 8-line FDN (96k Exclusive + 768 parts measured `lastCbMs` 28 &gt; ~21 ms quantum). Numeric: `tests/void_gardner_test.exe`. Restore: `_restore_points/pre_gardner_ir_20260817_150000`. |
 | **Arithmetic suite** | `tests/void_arithmetic_test.exe` **ALL PASS** — Q30 convert/mul/sat/softclip, halfband 2:1, Dry pre-clamp skip, VoidKernel impulse/determinism. |
@@ -319,7 +322,7 @@ You do **not** need to be an audiophile to use NAUGHT. Start with defaults, load
 | **Time labels** | Show current time and length. | Read-only. |
 | **Status billboard** | Top message strip: track name, settings feedback, errors. Filenames keep **Unicode** letters; fancy dashes/quotes are flattened so the font cannot tofu. | Read when something changes. Hover any other control for a tip. |
 
-**Supported music types (typical):** WAV, FLAC, MP3, AIFF, OGG, M4A/AAC, and similar common formats.
+**Supported music types (typical):** WAV, FLAC, MP3, AIFF, OGG, M4A/AAC, WMA, Opus, and similar common formats. Stereo DSF and uncompressed DFF open as 176.4 kHz PCM through Concert. The billboard says DSD as 176.4 PCM. That is a conversion, not bit-perfect DSD. DST, mono, multichannel, and rates that do not land on 176.4 do not open. Load IR stays PCM.
 
 ---
 
@@ -664,6 +667,8 @@ This section is the technical inventory (compile-time flags, defaults, audio gra
 ### Playback formats (folder / file load)
 WAV / WAVE, MP3, FLAC, AIFF / AIF, OGG / OGA, M4A, AAC, WMA, OPUS (via JUCE format manager + extension filter).
 
+Stereo `.dsf` and uncompressed `.dff` open as **176.4 kHz PCM** (`v3.10.JF`). A Kaiser low-pass decimates on the readahead thread. The billboard says **DSD as 176.4 PCM**. Not bit-perfect. DST, mono, multichannel, and DSD rates that do not integer-divide to 176400 do not open. Load IR does not take DSD.
+
 ### IR load
 WAV / FLAC / AIFF-class IR files into convolution / kernel path (`Load IR`).
 
@@ -885,6 +890,7 @@ Typical high-signal lines (Release may still emit via VOID_DBG where enabled):
 |------|------|
 | `Source/Main.cpp` | App shell, main window |
 | `Source/MainComponent.cpp` / `.h` | UI, device, RT callback, DSP orchestration |
+| `Source/NaughtDsdFormat.cpp` / `.h` | Stereo DSF / uncompressed DFF as 176.4 kHz PCM |
 | `Source/VoidBufferingAudioSource.h` | RT-safe large-chunk readahead |
 | `Source/VoidKernel.cpp` / `.h` | Early FIR Q30 kernel |
 | `Source/VoidConvolutionEngine.cpp` / `.h` | Partitioned IR engine |
@@ -899,7 +905,7 @@ Typical high-signal lines (Release may still emit via VOID_DBG where enabled):
 ## 13. One-page “what you hear” chain
 
 ```text
-File (FLAC/WAV/…)
+File (FLAC/WAV/…, or stereo DSF/DFF already converted to 176.4 PCM)
   → decode cushion (VoidBuffering, multi-second)
   → optional HQ halfband 2:1
   → dry transport samples
@@ -1162,7 +1168,7 @@ Confirm at startup (log):
 
 # Prior stable release notes
 
-The notes in this section describe **v3.10.CC** (July 2026). Buffer lists, the upsample default, and the 0.2 s crossfade below are CC. They are not the v3.10.JE contract. Current behavior is the **CURRENT RELEASE** chapter at the top.
+The notes in this section describe **v3.10.CC** (July 2026). Buffer lists, the upsample default, and the 0.2 s crossfade below are CC. They are not the v3.10.JF contract. Current behavior is the **CURRENT RELEASE** chapter at the top.
 
 # STABLE RELEASE — VOID PLAYER v3.10.CC (July 12, 2026)
 
@@ -1297,7 +1303,7 @@ Confirm at startup:
 
 # Historical documentation archive
 
-**Everything below this line is historical.** It is not the current product contract. Ship behavior is the **CURRENT RELEASE** chapter at the top (v3.10.JE). Claims below about 256× / Q63 / 8 GB arenas / live bit-perfect LEDs are lore, not `NaughtAudioPlayer.exe`.
+**Everything below this line is historical.** It is not the current product contract. Ship behavior is the **CURRENT RELEASE** chapter at the top (v3.10.JF). Claims below about 256× / Q63 / 8 GB arenas / live bit-perfect LEDs are lore, not `NaughtAudioPlayer.exe`.
 
 Greetz, phase lore, April 2026 feature sheets, rituals, papers, and older engineering notes. Preserved in full; not deleted. Within this archive, material continues from newer lore toward older notes (v3.7.26 log status placed before LEGAL).
 
@@ -1841,7 +1847,7 @@ VOID is one of the few (if not the only) publicly available software players tha
 * Fractal Decay — procedural FDN engine, nature-inspired self-similar infinite tails blended with convolution.
 **Lower Priority (Later)**
 * Latency / ASIO support (WASAPI exclusive already bit-perfect & low-latency)
-* DSD playback — native DSD64–DSD1024
+* DSD: v3.10.JF opens stereo DSF and uncompressed DFF as 176.4 kHz PCM through Concert. Native bit-perfect DSD64–DSD1024 is not what this player does.
 * Even darker, deeper void UI polish
 * CPU / Latency indicators
 
