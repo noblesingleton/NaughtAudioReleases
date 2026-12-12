@@ -72,7 +72,7 @@
 
 ---
 
-# CURRENT RELEASE — Naught Audio Player (v3.10.JQ + 128-tap hidden SRC)
+# CURRENT RELEASE — Naught Audio Player (v3.10.JR + 128-tap hidden SRC)
 
 **Product name:** Naught Audio Player (formerly VOID Player / VoidPlayer_Clean)  
 **Website:** https://naughtaudio.com  
@@ -80,12 +80,12 @@
 
 Newest documentation first. Older release notes and historical lore follow below (newest → oldest). **Stop at the Historical documentation archive banner if you want what the binary actually does.**
 
-**Tag:** `v3.10.JQ` (ten factory voices) + **Naught Audio rebrand**  
+**Tag:** `v3.10.JR` (remembers the last factory voice) + **Naught Audio rebrand**  
 **Product:** **Naught Audio Player** (formerly VOID Player / VoidPlayer_Clean; JUCE 7, Windows primary)  
 **Website:** https://naughtaudio.com  
 **License:** Free personal use = **`EULA.md`**; commercial = **`LICENSE_COMMERCIAL.md`** / considerthecoin@protonmail.com  
 **Copyright:** Timothy Hart Branton JR / Naught Audio  
-**Binary:** `NaughtAudioPlayer.exe` (title bar: **Naught Audio Player v3.10.JQ  ·  Created by Timothy Hart Branton JR**)  
+**Binary:** `NaughtAudioPlayer.exe` (title bar: **Naught Audio Player v3.10.JR  ·  Created by Timothy Hart Branton JR**)  
 **UI skins:** **Naught Skin** combo — *Luxury Warm* (default) / *CosmoNaught Cyan* (this session only) / *No Background* (blank black, and it stays on the next launch). Look only.  
 **Dry Mode:** one-toggle plain recording path (right column). **Master Wet** is the level while Dry is off. **Master Dry** is the level while Dry is on. The toggle does not move either slider. Touching a stacked control exits Dry, restores the snapshot, and keeps the control you just moved. See Controls guide.  
 **Hidden SRC:** no filter UI. Native match (file ≈ device) = no SRC. Exact 2:1 (e.g. 96k→48k) = 31-tap halfband. Any other ratio = hidden **128-tap Kaiser β=11** polyphase (256-phase tables) instead of JUCE resample. Offline proof: `tests/void_polyphase_src_test.exe` (ALL PASS). Kernel stays **32** RT taps; that is early IR, not SRC.  
@@ -127,6 +127,7 @@ Newest documentation first. Older release notes and historical lore follow below
 **JC CPU Affinity Off:** The CPU Affinity combo adds **Off** (id 6), after Intel P-cores. **Auto** (id 1) stays the ship default. Off unpins only the audio callback: that thread may run on any process core, and its ideal processor is cleared. Exclusive no longer forces that thread onto cores 2–5. The decoder and the window stay split. On an 8-core Exclusive machine that is still decoder cores 6–7 and window cores 0–1. In Shared mode, Off splits those threads around the Auto mask. Pro Audio / MMCSS stay. Loading Naught Signature Sound or Concert puts the combo back on Auto. Off is stored inside a saved preset (`cpuAffinity`). It is not a separate boot setting, and Dry does not lock it. Metallic tame stays 0.13. The JA poles, the JB keys, and Concert DSP stay. Concert boot log `v3.10.JC`.  
 **JD uniform window scale:** The window opens at the largest 1152:900 picture that fits the monitor, caption included. Resize and maximize keep that aspect, including on a short screen. The controls stay in the same places on that picture. A size change does not run the layout again and does not resample the room on every step. One present follows when the size settles. Concert DSP and CPU Affinity are unchanged. Concert boot log `v3.10.JD`.  
 **JE plates and two masters:** No Background is a blank black field. Lime frames stay. It is the one skin that stays selected on the next launch. Luxury Warm is still the default, and CosmoNaught Cyan is still this session only. Drop audio onto the window to append it to the playlist. Playback keeps going, and the playing row stays put. A file the player cannot open is a status line. An empty list selects the first row and does not start it. Play starts that row. Click a stage name to open its plate. Click that name on the plate, or Close, to put it away. The checkbox only turns the stage on or off. Horn has Air and Bite. Console has Presence and Drive. Kernel has Early mix plus Dry/Wet, Reverb Gain, and Wet Output. Limiter Threshold, Ceiling, and Release are sliders on their plate. Soft Clip has Warmth Drive and Tape or Tube. Every Concert detent is the same number as JD. Master Wet and Master Dry are separate. Transport gain stays 1 except a hard mute. One listening gain is applied once, after the stack and before the last-good capture. Load Audio, Load Folder, and Load IR are a near-solid black glass. The rack wordmark sits behind Load Folder, so those three stay darker than the playlist. Play and Stop are a slightly clear green and red. Prev and Next stay solid black. Every UI letter has a one-pixel black halo so the lime stays readable on the room. Prev and Next under the playlist take the same step as Left and Right. The space under CPU Affinity is the waveform of the loaded file, on the same glass as the playlist. Click it to seek. The level meter is a vertical pair under Naught Limiter, on that same glass, down the right side. The file picture is built off the audio thread. Concert boot log `v3.10.JE`.
+**JR remembered voice:** The player opens on the last factory voice you chose. That name is the `voice` attribute on `NAUGHT_LISTENING.state`. An empty attribute, and a fresh install, still open on **Naught Signature Analog**. Choosing Analog stores that name. Warm, Digital, Close, Hall, Far, Slam, Veil, Spark, and Voice come back through their designed plates. Buffer, Exclusive, upsample, and the two masters stay where they are. A saved variation is not applied on its own. Concert numbers stay. Concert boot log `v3.10.JR`.
 **JQ Concert name:** The everyday Concert voice is **Naught Signature Analog**. **Naught Digital** is the sharper voice beside it. The plates are the same Concert numbers. An older file named Naught Signature Sound still loads Concert, and the combo shows Naught Signature Analog. Ten voices remain the list. Concert boot log `v3.10.JQ`.
 **JP five more voices:** **Naught Far** opens the room while early mix stays at 0.14, so the kernel is not already pinned the way Hall pins it. **Naught Slam** drives the low tape lanes hard enough to hear, with compression on the bottom two lanes only. **Naught Veil** puts the rolloff inside the high lanes, so the top actually falls. **Naught Spark** drives the high lanes and uses Tube on the peaks. **Naught Voice** drives the mid lanes and keeps a short room. The first five stay. A near-silent stack is Dry Mode, not an eleventh preset. Ten is the ceiling. Concert numbers stay. Concert boot log `v3.10.JP`.
 **JO factory voices:** The preset list is five designed sounds. **Naught Signature Sound** is Concert, and that is still what the player opens on. **Naught Digital** is the sharper, faster, drier voice: less warmth, a short limiter release, a higher limiter threshold, and a short room, with Horn, Console, and Kernel still on. **Naught Close** sits nearer the cabinet. **Naught Hall** opens the room. **Naught Warm** thickens the desk. Deep Naught is retired. These four set the live plates. They leave the buffer, Exclusive, the upsample choice, and the two masters where they are. Save under a new name to keep a variation. A factory name always reloads its designed voice. Concert numbers stay. Concert boot log `v3.10.JO`.
@@ -206,7 +207,7 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | `_restore_points/pre_playlist_keys_v310JA_20261115_152922` | **Before** JB playlist keys and the quiet folder / Play edges |
 | `_restore_points/pre_window_scale_v310JC_20261129_214926` | **Before** JD uniform window scale |
 | `_restore_points/pre_plates_masters_v310JD_20261205_211024` | **Before** JE plates, two masters, No Background, and playlist drop |
-| Current tree | **JQ** = The Concert voice is named Naught Signature Analog. Naught Digital is the sharper voice. Ten voices. Concert numbers stay. The title bar shows v3.10.JQ. Concert boot log `v3.10.JQ`. |
+| Current tree | **JR** = The player opens on the last factory voice. An empty voice attribute still opens on Naught Signature Analog. Concert numbers stay. The title bar shows v3.10.JR. Concert boot log `v3.10.JR`. |
 
 ### This session — Plans A–C (HO → HR + Plan C) then HS/HT (playlist + tips) then HU/HV/HW (click-next hang + join)
 
@@ -257,6 +258,7 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | **JF** | Stereo DSF and uncompressed DFF open as 176.4 kHz PCM through Concert. The low-pass runs on the readahead thread. The billboard says DSD as 176.4 PCM. Not bit-perfect. DST, mono, multichannel, and non-176.4 rates do not open. Load IR stays PCM. Concert detents unchanged. Concert boot log `v3.10.JF`. |
 | **JG** | The DSD low-pass protects 20 kHz and is about 110 dB down by 30 kHz. Horn, Console, Soft Clip, and tape glue keep their Concert numbers. Hold a playlist row and drag it. A short click still plays. The title bar shows the release after Naught Audio Player. Concert boot log `v3.10.JG`. |
 | **JH** | DSF bytes are read least-significant bit first. The decimator is flat through 20 kHz and about 110 dB down by 21 kHz. SACD level is aligned by 6 dB. A scrollbar drag does not reorder. The view stays on the drop. A drag does not cut a crossfade that is already ending. Concert numbers stay. Concert boot log `v3.10.JH`. |
+| **JR** | The player opens on the last factory voice you chose. An empty voice attribute still opens on Naught Signature Analog. Concert numbers stay. Concert boot log `v3.10.JR`. |
 | **JQ** | The Concert voice is named Naught Signature Analog. Naught Digital stays the sharper voice. The plates are unchanged. Ten voices. Concert boot log `v3.10.JQ`. |
 | **JP** | Ten factory voices. Naught Far, Slam, Veil, Spark, and Voice use the tape drive, the in-band rolloff, and the far room the first five do not. Concert numbers stay. Concert boot log `v3.10.JP`. |
 | **JO** | Five factory voices. Naught Signature Sound stays Concert. Naught Digital, Close, Hall, and Warm set the live plates. Deep Naught is retired. Buffer, Exclusive, upsample, and the two masters stay put. Concert numbers stay. Concert boot log `v3.10.JO`. |
@@ -470,7 +472,7 @@ Opens when you click the **Naught Multi-Band Tape** name. The checkbox only turn
 
 | Control | What it does (simple) |
 |---------|------------------------|
-| **Presets** | Ten factory voices. **Naught Signature Analog** reloads Concert. **Naught Digital** is the sharper voice. **Close**, **Hall**, and **Warm** sit with those two. **Far**, **Slam**, **Veil**, **Spark**, and **Voice** are the second five. A saved name below those ten loads that file. Save under a new name to keep a variation. Open on **Naught Signature Analog**. |
+| **Presets** | Ten factory voices. **Naught Signature Analog** reloads Concert. **Naught Digital** is the sharper voice. **Close**, **Hall**, and **Warm** sit with those two. **Far**, **Slam**, **Veil**, **Spark**, and **Voice** are the second five. A saved name below those ten loads that file. Save under a new name to keep a variation. The player opens on the last factory voice you chose. A fresh install opens on **Naught Signature Analog**. |
 
 ---
 
@@ -1344,7 +1346,7 @@ Confirm at startup:
 
 # Historical documentation archive
 
-**Everything below this line is historical.** It is not the current product contract. Ship behavior is the **CURRENT RELEASE** chapter at the top (v3.10.JQ). Claims below about 256× / Q63 / 8 GB arenas / live bit-perfect LEDs are lore, not `NaughtAudioPlayer.exe`.
+**Everything below this line is historical.** It is not the current product contract. Ship behavior is the **CURRENT RELEASE** chapter at the top (v3.10.JR). Claims below about 256× / Q63 / 8 GB arenas / live bit-perfect LEDs are lore, not `NaughtAudioPlayer.exe`.
 
 Greetz, phase lore, April 2026 feature sheets, rituals, papers, and older engineering notes. Preserved in full; not deleted. Within this archive, material continues from newer lore toward older notes (v3.7.26 log status placed before LEGAL).
 
