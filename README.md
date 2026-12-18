@@ -72,7 +72,7 @@
 
 ---
 
-# CURRENT RELEASE — Naught Audio Player (v3.10.KC + 128-tap hidden SRC)
+# CURRENT RELEASE — Naught Audio Player (v3.10.KF + 128-tap hidden SRC)
 
 **Product name:** Naught Audio Player (formerly VOID Player / VoidPlayer_Clean)  
 **Website:** https://naughtaudio.com  
@@ -80,13 +80,13 @@
 
 Newest documentation first. Older release notes and historical lore follow below (newest → oldest). **Stop at the Historical documentation archive banner if you want what the binary actually does.**
 
-**Tag:** `v3.10.KC` (Control Room amber, forty-one voices) + **Naught Audio rebrand**  
+**Tag:** `v3.10.KF` (library column, playlist file, path strip, live soft-clip OS, Remaster, sixty-five voices, Concert Hall Yellow) + **Naught Audio rebrand**  
 **Product:** **Naught Audio Player** (formerly VOID Player / VoidPlayer_Clean; JUCE 7, Windows primary)  
 **Website:** https://naughtaudio.com  
 **License:** Free personal use = **`EULA.md`**; commercial = **`LICENSE_COMMERCIAL.md`** / considerthecoin@protonmail.com  
 **Copyright:** Timothy Hart Branton JR / Naught Audio  
-**Binary:** `NaughtAudioPlayer.exe` (title bar: **Naught Audio Player v3.10.KC  ·  Created by Timothy Hart Branton JR**)  
-**UI skins:** **Naught Skin** combo — *Luxury Warm* (default, lime) / *CosmoNaught Cyan* (this session only) / *Control Room* (the engineer’s seat, luxury plates, hot amber, and it stays on the next launch) / *No Background* (blank black, and it stays on the next launch). Look only.  
+**Binary:** `NaughtAudioPlayer.exe` (title bar: **Naught Audio Player v3.10.KF  ·  Created by Timothy Hart Branton JR**)  
+**UI skins:** **Naught Skin** combo — *Luxury Warm* (default, lime) / *CosmoNaught Cyan* (this session only) / *Control Room Amber* (the engineer’s seat, luxury plates, hot amber, and it stays on the next launch) / *Concert Hall Yellow* (a house seat facing a horn array, luxury plates, signal yellow, and it stays on the next launch) / *No Background* (blank black, and it stays on the next launch). Look only.  
 **Dry Mode:** one-toggle plain recording path (right column). **Master Wet** is the level while Dry is off. **Master Dry** is the level while Dry is on. The toggle does not move either slider. Touching a stacked control exits Dry, restores the snapshot, and keeps the control you just moved. See Controls guide.  
 **Hidden SRC:** no filter UI. Native match (file ≈ device) = no SRC. Exact 2:1 (e.g. 96k→48k) = 31-tap halfband. Any other ratio = hidden **128-tap Kaiser β=11** polyphase (256-phase tables) instead of JUCE resample. Offline proof: `tests/void_polyphase_src_test.exe` (ALL PASS). Kernel stays **32** RT taps; that is early IR, not SRC.  
 **Playlist / hover:** long names **ellipsis** at 14 pt; hover shows the full title. Hold a row and drag it to change the order. A short click still plays. Right-click a row for Play, Remove, or Show in Explorer. That right-click does not start the row. While a file is playing, the billboard shows **Title - Artist** when those tags exist, otherwise the filename. Billboard **keeps Unicode** letters (CJK, accents); em-dash / curly quotes still map to ASCII. Hover any control for a short plain-language tip.  
@@ -127,6 +127,9 @@ Newest documentation first. Older release notes and historical lore follow below
 **JC CPU Affinity Off:** The CPU Affinity combo adds **Off** (id 6), after Intel P-cores. **Auto** (id 1) stays the ship default. Off unpins only the audio callback: that thread may run on any process core, and its ideal processor is cleared. Exclusive no longer forces that thread onto cores 2–5. The decoder and the window stay split. On an 8-core Exclusive machine that is still decoder cores 6–7 and window cores 0–1. In Shared mode, Off splits those threads around the Auto mask. Pro Audio / MMCSS stay. Loading Naught Signature Sound or Concert puts the combo back on Auto. Off is stored inside a saved preset (`cpuAffinity`). It is not a separate boot setting, and Dry does not lock it. Metallic tame stays 0.13. The JA poles, the JB keys, and Concert DSP stay. Concert boot log `v3.10.JC`.  
 **JD uniform window scale:** The window opens at the largest 1152:900 picture that fits the monitor, caption included. Resize and maximize keep that aspect, including on a short screen. The controls stay in the same places on that picture. A size change does not run the layout again and does not resample the room on every step. One present follows when the size settles. Concert DSP and CPU Affinity are unchanged. Concert boot log `v3.10.JD`.  
 **JE plates and two masters:** No Background is a blank black field. Lime frames stay. It is the one skin that stays selected on the next launch. Luxury Warm is still the default, and CosmoNaught Cyan is still this session only. Drop audio onto the window to append it to the playlist. Playback keeps going, and the playing row stays put. A file the player cannot open is a status line. An empty list selects the first row and does not start it. Play starts that row. Click a stage name to open its plate. Click that name on the plate, or Close, to put it away. The checkbox only turns the stage on or off. Horn has Air and Bite. Console has Presence and Drive. Kernel has Early mix plus Dry/Wet, Reverb Gain, and Wet Output. Limiter Threshold, Ceiling, and Release are sliders on their plate. Soft Clip has Warmth Drive and Tape or Tube. Every Concert detent is the same number as JD. Master Wet and Master Dry are separate. Transport gain stays 1 except a hard mute. One listening gain is applied once, after the stack and before the last-good capture. Load Audio, Load Folder, and Load IR are a near-solid black glass. The rack wordmark sits behind Load Folder, so those three stay darker than the playlist. Play and Stop are a slightly clear green and red. Prev and Next stay solid black. Every UI letter has a one-pixel black halo so the lime stays readable on the room. Prev and Next under the playlist take the same step as Left and Right. The space under CPU Affinity is the waveform of the loaded file, on the same glass as the playlist. Click it to seek. The level meter is a vertical pair under Naught Limiter, on that same glass, down the right side. The file picture is built off the audio thread. Concert boot log `v3.10.JE`.
+**KF desk and the path strip:** The folder path is one row above the playlist. Click it to add an album from that folder. That append does not start playback. The song list uses the full column. Remaster sits above Remove and Clear. In and Out, beside Find, read and write an m3u with the saved row and playhead, and that import does not start playback. Find text, the caret, the combo focus ring, and the menu highlight follow the skin. The playing row stays yellow. A row shows the extension only when that stem is already in the list, and the tooltip is always the full filename. The rate stored with the row paints on the right. Paint does not open the file. Click the vertical L/R meter to clear the peak hold. The strip under Prev and Next names the live path, on two lines when the path is long. Stages are separated by a middle dot. Dry Mode reads `Dry · plain` when the file rate matches the device, and adds `SRC halfband`, `SRC Kaiser`, or `SRC juce` when a resampler is running. With the desk on, the strip lists Signature, that SRC token when it is active, then only the stages that are on, and `OS xN` only while those soft-clip stages are in the samples. The selected depth stays live while a resampler is running. A late callback still sheds it for a short hold, and the strip drops the OS name while the hold is at zero. Remaster, above Remove and Clear, writes a 24-bit WAV of the live callback from the start of the song. A loaded IR is in that file when Bypass Reverb is off. With the room on, the file carries DC removal, void zeroing, the lattice, lightning, the lead, the early FIR, air, emotion, the halo, and the 4D field. Gardner is in the file at 44.1 and 48 kHz. From 88.2 kHz up, the file carries the Concert FDN. Dither is the last write. A control that is off is left out. The WAV comment is Remastered by Naught Audio Player created by Timothy Hart Branton JR. Replay of that file is this desk. Playing that WAV here runs the desk again. A DSD row adds the PCM landing. Output stays PCM. This is not a bit-perfect path and it is not native DSD. Concert numbers stay. Sixty-five factory voices stay. The setup file is `NaughtAudioPlayer_Setup_v3.10.KF.exe`. Concert boot log `v3.10.KF`.
+**KE last empty seats:** Twenty-four voices fill the curve-and-region seats that were still empty. Latch, Beam, Rail, and Plush keep an even concert ladder on the diode, the crest, the FET, and sag. Clear, Plain, Level, Crisp, and Ease keep an even open desk on the tube, the diode, the crest, the FET, and sag. Dusk, Shade, and Hush keep an even veiled desk. Hull puts the tube on the bottom. Core puts the FET on the body. Waist crests the middle. Gleam and Spire drive the upper lanes on tape and crest. Bow, Grin, Arch, and Span are the smile. Bind, Clamp, and Grip hold every lane. Sixty-five factory voices. The first forty-one stay. Concert Hall wears signal yellow. The hall picture keeps the wood-and-black stacks and hangs a classic vertical line array. Look only. Concert numbers stay. The setup file is `NaughtAudioPlayer_Setup_v3.10.KE.exe`. Concert boot log `v3.10.KE`.
+**KD Concert Hall:** A fourth skin. Same seat, looking at a horn array across a wooden stage. Luxury plates, champagne gold. The desk skin’s label is Control Room Amber. Luxury Warm stays the default. Concert Hall, Control Room Amber, and No Background stay on the next launch. CosmoNaught Cyan stays this session only. Look only. Concert numbers stay. The setup file is `NaughtAudioPlayer_Setup_v3.10.KD.exe`. Concert boot log `v3.10.KD`.
 **KC Control Room amber:** Control Room keeps the luxury plates and wears a hot amber accent. Luxury Warm stays lime. CosmoNaught Cyan stays cyan. Luxury Warm stays the default. Look only. Concert numbers stay. The setup file is `NaughtAudioPlayer_Setup_v3.10.KC.exe`. Concert boot log `v3.10.KC`.
 **KB skin apply:** Choosing Control Room paints that room. Remove and Clear Playlist follow the skin colour, so CosmoNaught Cyan writes those two in cyan. Control Room keeps the Luxury Warm plates and the lime theme. Luxury Warm stays the default. Look only. Concert numbers stay. The setup file is `NaughtAudioPlayer_Setup_v3.10.KB.exe`. Concert boot log `v3.10.KB`.
 **KA Control Room:** A third skin. Same seat as Luxury Warm and CosmoNaught Cyan, looking over the console into the live room. Luxury Warm stays the default. Control Room stays on the next launch. CosmoNaught Cyan stays this session only. No Background still stays. Lime frames stay on Control Room. Look only. Concert numbers stay. The setup file is `NaughtAudioPlayer_Setup_v3.10.KA.exe`. Concert boot log `v3.10.KA`.
@@ -157,6 +160,9 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 
 | Report | Status | What we did |
 |--------|--------|-------------|
+| **The playlist had no folder column, no playlist file, and no live path line.** | **Changed (KF)** | A library column and m3u In/Out append songs and do not start them. Find, the caret, and menu highlight follow the skin. A shared stem shows its extension. The stored rate paints on the row. Clicking the L/R meter clears the peak hold. The strip under Prev and Next names the live path. SRC is named only while a resampler is running. Dry reads Dry · plain when the rates match. Output stays PCM. The skin label is Concert Hall Yellow. Concert numbers stay. |
+| **Twenty-four curve-and-region seats were still empty, and Concert Hall was champagne gold.** | **Changed (KE)** | Those twenty-four voices are in the list. Concert Hall wears signal yellow. The hall picture hangs a classic vertical line array over the wood-and-black stacks. The first forty-one stay. Look only. Concert numbers stay. |
+| **The hall picture was not a skin, and the desk skin was still named Control Room.** | **Changed (KD)** | Concert Hall is a fourth skin: luxury plates, champagne gold, and it stays on the next launch. The desk skin’s label is Control Room Amber. Luxury Warm stays the default. Look only. Concert numbers stay. |
 | **Control Room used the Luxury Warm lime.** | **Changed (KC)** | Control Room keeps the luxury plates and wears a hot amber accent. Luxury Warm stays lime. CosmoNaught Cyan stays cyan. Look only. Concert numbers stay. |
 | **Choosing Control Room did nothing, and Cosmo left Remove and Clear Playlist green.** | **Fixed (KB)** | The skin combo applies Control Room. Remove and Clear Playlist follow the skin colour, so CosmoNaught Cyan writes those two in cyan. Control Room keeps the Luxury Warm plates and the lime theme. Look only. Concert numbers stay. |
 | **The two photo skins were the listening room and the alien room.** | **Changed (KA)** | Control Room is a third skin: the same seat, looking over the console into the live room. Luxury Warm stays the default. Control Room stays on the next launch. CosmoNaught Cyan stays this session only. Look only. Concert numbers stay. |
@@ -222,7 +228,7 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | `_restore_points/pre_playlist_keys_v310JA_20261115_152922` | **Before** JB playlist keys and the quiet folder / Play edges |
 | `_restore_points/pre_window_scale_v310JC_20261129_214926` | **Before** JD uniform window scale |
 | `_restore_points/pre_plates_masters_v310JD_20261205_211024` | **Before** JE plates, two masters, No Background, and playlist drop |
-| Current tree | **KC** = Control Room keeps the luxury plates and wears hot amber. Luxury Warm stays lime. CosmoNaught Cyan stays cyan. Forty-one factory voices. Concert numbers stay. The title bar shows v3.10.KC. Concert boot log `v3.10.KC`. |
+| Current tree | **KF** = The folder path is one row above the playlist. Click it to add an album. That append does not start playback. The song list uses the full column. Remaster sits above Remove and Clear and writes a 24-bit WAV of the live callback, including a loaded IR and every enabled stage. The WAV comment is Remastered by Naught Audio Player created by Timothy Hart Branton JR. The strip under Prev and Next names the live path with a middle dot. SRC is named only while a resampler is running. Soft-clip OS is named only while those stages are in the samples, and the selected depth stays live during a resampler. A late callback still sheds it. Dry reads Dry · plain when the rates match. Output stays PCM. Sixty-five factory voices. The skin label is Concert Hall Yellow. Concert numbers stay. The title bar shows v3.10.KF. Concert boot log `v3.10.KF`. |
 
 ### This session — Plans A–C (HO → HR + Plan C) then HS/HT (playlist + tips) then HU/HV/HW (click-next hang + join)
 
@@ -273,6 +279,9 @@ Feedback from the first external test (Exclusive toggle, UI scale, system audio,
 | **JF** | Stereo DSF and uncompressed DFF open as 176.4 kHz PCM through Concert. The low-pass runs on the readahead thread. The billboard says DSD as 176.4 PCM. Not bit-perfect. DST, mono, multichannel, and non-176.4 rates do not open. Load IR stays PCM. Concert detents unchanged. Concert boot log `v3.10.JF`. |
 | **JG** | The DSD low-pass protects 20 kHz and is about 110 dB down by 30 kHz. Horn, Console, Soft Clip, and tape glue keep their Concert numbers. Hold a playlist row and drag it. A short click still plays. The title bar shows the release after Naught Audio Player. Concert boot log `v3.10.JG`. |
 | **JH** | DSF bytes are read least-significant bit first. The decimator is flat through 20 kHz and about 110 dB down by 21 kHz. SACD level is aligned by 6 dB. A scrollbar drag does not reorder. The view stays on the drop. A drag does not cut a crossfade that is already ending. Concert numbers stay. Concert boot log `v3.10.JH`. |
+| **KF** | The folder path is one row above the playlist. Click it to add an album. That append does not start playback. The song list uses the full column. m3u In and Out append songs and do not start them. Find, the caret, and menu highlight follow the skin. A shared stem shows its extension. The stored rate paints on the row. A click on the L/R meter clears the peak hold. The strip under Prev and Next names the live path with a middle dot. SRC is named only while a resampler is running. Soft-clip OS is named only while those stages are in the samples, and the selected depth stays live during a resampler. A late callback still sheds it. Remaster sits above Remove and Clear and writes a 24-bit WAV of the live callback, including a loaded IR and every enabled stage. The WAV comment is Remastered by Naught Audio Player created by Timothy Hart Branton JR. Dry reads Dry · plain when the rates match. Output stays PCM. The skin label is Concert Hall Yellow. Concert numbers stay. Concert boot log `v3.10.KF`. |
+| **KE** | Twenty-four voices fill the last empty seats. Sixty-five factory voices. Concert Hall wears signal yellow. The hall picture hangs a classic vertical line array. Concert numbers stay. Concert boot log `v3.10.KE`. |
+| **KD** | Concert Hall is a fourth skin, champagne gold, luxury plates. The desk skin is labeled Control Room Amber. Luxury Warm stays the default. Concert numbers stay. Concert boot log `v3.10.KD`. |
 | **KC** | Control Room keeps the luxury plates and wears a hot amber accent. Luxury Warm stays lime. CosmoNaught Cyan stays cyan. Concert numbers stay. Concert boot log `v3.10.KC`. |
 | **KB** | Choosing Control Room paints that room. Remove and Clear Playlist follow the skin colour, so CosmoNaught Cyan writes those two in cyan. Control Room keeps the Luxury Warm plates and the lime theme. Concert numbers stay. Concert boot log `v3.10.KB`. |
 | **KA** | Control Room is a third skin. Luxury Warm stays the default. Control Room stays on the next launch. CosmoNaught Cyan stays this session only. Look only. Concert numbers stay. Concert boot log `v3.10.KA`. |
@@ -495,7 +504,7 @@ Opens when you click the **Naught Multi-Band Tape** name. The checkbox only turn
 
 | Control | What it does (simple) |
 |---------|------------------------|
-| **Presets** | Forty-one factory voices. **Naught Signature Analog** reloads Concert. The first thirty-three stay. **Wool**, **Pinch**, **Haze**, **Floor**, **Arc**, **Glint**, **Anchor**, and **Keel** fill the remaining sag, diode, and crest lane seats. A saved name below those forty-one loads that file. Save under a new name to keep a variation. The player opens on the last factory voice you chose. A fresh install opens on **Naught Signature Analog**. |
+| **Presets** | Sixty-five factory voices. **Naught Signature Analog** reloads Concert. The first forty-one stay. **Latch**, **Beam**, **Rail**, **Plush**, **Clear**, **Plain**, **Level**, **Crisp**, **Ease**, **Dusk**, **Shade**, **Hush**, **Hull**, **Core**, **Waist**, **Gleam**, **Spire**, **Bow**, **Grin**, **Arch**, **Span**, **Bind**, **Clamp**, and **Grip** fill the last empty curve-and-region seats. A saved name below those sixty-five loads that file. Save under a new name to keep a variation. The player opens on the last factory voice you chose. A fresh install opens on **Naught Signature Analog**. |
 
 ---
 
@@ -524,7 +533,8 @@ Near the preset controls is a combo labeled **Naught Skin** (it sits where the o
 |--------|----------------|
 | **Luxury Warm** (**default**) | Warm listening-room art, classic plate art, lime / gold-green UI accents. |
 | **CosmoNaught Cyan** | Alien / cyan-neon chamber art, cyber plate art, cyan UI accents. This choice lasts for this session only. |
-| **Control Room** | Master control room from the engineer’s chair, classic plate art, hot amber UI accents. This choice stays on the next launch. |
+| **Control Room Amber** | Master control room from the engineer’s chair, classic plate art, hot amber UI accents. This choice stays on the next launch. |
+| **Concert Hall** | A house seat facing a horn array, classic plate art, signal-yellow UI accents. This choice stays on the next launch. |
 | **No Background** | Blank black field. Lime frames stay. This choice stays on the next launch. |
 
 **Important:** Skin swap is **appearance only**. It does **not** change the audio engine, Exclusive mode, buffer size, or any DSP. Safe to flip anytime (including while stopped or playing).
@@ -744,8 +754,8 @@ WAV / FLAC / AIFF-class IR files into convolution / kernel path (`Load IR`).
 - **Native rate hard/soft match:** exclusive prefers **file sample rate** when possible (e.g. 96k FLAC → exclusive 96k).
 - **Rate policy when rates differ:**
   1. **Native match** (file ≈ device) → direct attach, OS stages free to UI.
-  2. **Exact 2:1** (e.g. 96k→48k) → **`VoidHalfbandDecimate2Source`** (HQ symmetric halfband) + buffering; softclip OS stages forced to base (cost=1).
-  3. **Other ratios** → hidden Kaiser-sinc **polyphase** (`VoidPolyphaseResample`, `kUsePolyphaseSrc = true`, **128 taps / β=11**, 256-phase tables). OS stages 0 on heavy cost. JUCE resample only if the flag is off.
+  2. **Exact 2:1** (e.g. 96k→48k) → **`VoidHalfbandDecimate2Source`** (HQ symmetric halfband) + buffering. Soft-clip OS stays at the selected depth. A late callback still sheds it.
+  3. **Other ratios** → hidden Kaiser-sinc **polyphase** (`VoidPolyphaseResample`, `kUsePolyphaseSrc = true`, **128 taps / β=11**, 256-phase tables). Soft-clip OS stays at the selected depth. A late callback still sheds it. JUCE resample only if the flag is off.
 - **Buffer reconfig (soft-first):** change buffer without killing exclusive client when possible; restore previous setup on fail; hard reopen only if device null; resume playback.
 - **Buffer UI:** Shared **512 / 1024 / 2048**. Exclusive can also show **128 / 256**. Startup will not open below **512**.
 
@@ -873,7 +883,7 @@ Exclusive path policy: **no lastGood inject / enterLate clear+return** that rewr
 ### 7.7 Softclip / oversample budgeting (RT)
 - UI factor → stage count (x2→1 stage … x16→4 stages).  
 - **Post-miss / hard-blow:** temporary OS stage cap + short lite shed — **does not** feature-kill FDN/kernel/WET.  
-- Halfband / heavy resample paths force OS stages to **0** (base softclip only).  
+- Halfband and Kaiser do not force the soft-clip stages off. A late callback still sheds them for a short hold.  
 - Native exclusive + UI ups: power users free **x2…x16** (no permanent sample-rate hard cap after GF/HF policy).
 
 ### 7.8 What is **not** on the ship hot path
@@ -1235,7 +1245,7 @@ Confirm at startup (log):
 
 # Prior stable release notes
 
-The notes in this section describe **v3.10.CC** (July 2026). Buffer lists, the upsample default, and the 0.2 s crossfade below are CC. They are not the v3.10.JL contract. Current behavior is the **CURRENT RELEASE** chapter at the top.
+The notes in this section describe **v3.10.CC** (July 2026). Buffer lists, the upsample default, and the 0.2 s crossfade below are CC. They are not the v3.10.KF contract. Current behavior is the **CURRENT RELEASE** chapter at the top.
 
 # STABLE RELEASE — VOID PLAYER v3.10.CC (July 12, 2026)
 
@@ -1370,7 +1380,7 @@ Confirm at startup:
 
 # Historical documentation archive
 
-**Everything below this line is historical.** It is not the current product contract. Ship behavior is the **CURRENT RELEASE** chapter at the top (v3.10.KC). Claims below about 256× / Q63 / 8 GB arenas / live bit-perfect LEDs are lore, not `NaughtAudioPlayer.exe`.
+**Everything below this line is historical.** It is not the current product contract. Ship behavior is the **CURRENT RELEASE** chapter at the top (v3.10.KF). Claims below about 256× / Q63 / 8 GB arenas / live bit-perfect LEDs are lore, not `NaughtAudioPlayer.exe`.
 
 Greetz, phase lore, April 2026 feature sheets, rituals, papers, and older engineering notes. Preserved in full; not deleted. Within this archive, material continues from newer lore toward older notes (v3.7.26 log status placed before LEGAL).
 
